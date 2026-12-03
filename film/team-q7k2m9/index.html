@@ -254,6 +254,39 @@ footer{font-style:italic;color:var(--accent)}
 [hidden]{display:none!important}
 .osum{margin:20px 0 0;padding:14px 16px;border:1.5px solid var(--rose);border-radius:16px;background:#fff;font-size:13.5px;line-height:2;color:var(--ink)}
 .osum b{font-weight:700;color:var(--accent);margin-right:6px}
+.tbtns{display:grid;gap:10px;margin-top:20px}
+.tbtns .btn{margin:0}
+.cardbox{margin:22px 0 10px}
+.cardbox img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 8px 24px -14px rgba(196,142,134,.6)}
+.cardbox p{margin:0;padding:40px 0;text-align:center;font-size:13.5px;color:var(--muted);letter-spacing:.1em}
+.tcard{margin-top:12px;border:1.5px solid transparent;border-radius:18px;background:#fff;box-shadow:0 6px 18px -12px rgba(196,142,134,.7);overflow:hidden}
+.tcard.open{border-color:var(--rose)}
+.thead{display:block;width:100%;padding:14px 16px;border:0;background:none;text-align:left}
+.thead .tn{font-size:16.5px;font-weight:700;letter-spacing:.06em}
+.thead .tm{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.8}
+.thead .tb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.thead .tb span{padding:1px 10px;border-radius:99px;background:var(--soft);color:var(--accent);font-size:12px;letter-spacing:.06em}
+.thead .tb span.sh{background:var(--rose);color:#fff}
+.tbody{padding:2px 16px 16px;border-top:1px dashed var(--line)}
+.dgrp{margin-top:14px}
+.donebtn{margin-top:18px}
+.doneBox{margin-top:30px;padding-top:6px;border-top:1px dashed var(--line)}
+.doneT{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 2px;border:0;background:none;font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-align:left}
+.doneT i{font-style:normal;font-family:var(--en);font-size:18px}
+.tcard.fin{opacity:.78;box-shadow:none;border:1px solid var(--line)}
+.tcard.fin .tn{color:var(--muted)}
+.dgrp h4{margin:0;font-size:14.5px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+.dgrp h4 i{font-family:var(--en);font-style:italic;font-weight:400;color:#d9a9a1;margin-right:8px}
+.dgrp ol{margin:6px 0 0;padding-left:1.5em;font-size:14.5px;line-height:1.9}
+.dgrp .ck{display:flex;gap:10px;align-items:flex-start;margin:0;padding:9px 0;border-bottom:1px dashed #f0d8d3;font-size:14.5px;line-height:1.8;cursor:pointer}
+.dgrp .ck:last-child{border-bottom:0}
+.dgrp .ck input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--rose)}
+.dgrp .ck.done span{color:var(--muted);text-decoration:line-through}
+.thead .tb span.pg{background:#fff;border:1px solid var(--rose);color:var(--accent)}
+.dgrp p{margin:6px 0 0;font-size:14px;line-height:1.9}
+#shField{margin-top:34px}
+#shField .shh{margin:0 0 6px;text-align:center;font-size:19px;line-height:1.7}
+#shField .cards{margin-top:16px}
 .fhint{margin:22px 0 0;font-size:12.5px;letter-spacing:.08em;color:var(--muted)}
 .fhint+.chips{margin-top:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:4px 2px}
@@ -317,6 +350,23 @@ footer{font-style:italic;color:var(--accent)}
     <button class="btn solid" data-go="s-ori">開始挑選</button>
   </section>
 
+  <!-- 銷售訪談題目頁：每位客人送出的清單（只有 ?mode=bank 會用到） -->
+  <section class="screen" id="s-team">
+    <span class="en big">team only</span>
+    <h1>客人送出清單</h1>
+    <div id="teamGate">
+      <p class="lead">請輸入銷售密碼。</p>
+      <div class="field"><label for="tKey">銷售密碼</label><input id="tKey" type="password" autocomplete="current-password"></div>
+      <button class="btn solid" id="tGo">查看</button>
+    </div>
+    <div id="teamBody" hidden>
+      <p class="sub" id="teamCount"></p>
+      <div id="teamList"></div>
+      <button class="btn" id="tRefresh">重新整理</button>
+      <button class="btn ghost" id="tBank">瀏覽完整題庫</button>
+    </div>
+  </section>
+
   <!-- 選題頁首頁：姓名、拍攝日期（只在 ?mode=questions 出現） -->
   <section class="screen" id="s-qcover">
     <span class="en big">your voice</span>
@@ -358,7 +408,6 @@ footer{font-style:italic;color:var(--accent)}
         <span class="t">時光珍藏</span><span class="e">Interview</span>
         <span class="price">$6,000</span>
         <span class="d">用輕鬆聊天的口白，搭配拍攝當天的側拍畫面，剪成一支有溫度的影片。動態錄影師會在媽咪妝髮的過程，同時紀錄爸爸媽媽想留下的話。會提供專屬題庫，讓你們挑選想紀念的聲音。</span>
-        <span class="tip">願意讓莉絲公開分享，我們會回贈價值 $5,400 的感謝好禮</span>
       </button>
       <button class="card" data-type="時光紀錄">
         <svg class="ic" viewBox="0 0 32 32"><rect x="4" y="9" width="18" height="14" rx="2"/><path d="M22 14l6-3.5v11L22 18"/><circle cx="9" cy="14" r="1.4"/></svg>
@@ -372,7 +421,6 @@ footer{font-style:italic;color:var(--accent)}
         <span class="t">時光珍藏＋時光紀錄</span><span class="e">Interview + Behind the Scenes</span>
         <span class="price">$8,000</span>
         <span class="d">一支留下你們的聲音，一支留下那天的模樣。兩支影片，一起珍藏。</span>
-        <span class="tip">願意讓莉絲公開分享，我們會回贈價值 $5,400 的感謝好禮</span>
       </button>
     </div>
     <button class="back" data-go="s-ori">回上一步</button>
@@ -449,11 +497,33 @@ footer{font-style:italic;color:var(--accent)}
     <div class="sum" id="sumRows"></div>
     <div id="sumQs"></div>
     <div class="field"><label for="fNote">想補充的話（選填）</label><textarea id="fNote"></textarea></div>
+    <div id="shField" hidden>
+      <h2 class="shh">願意讓更多家庭，<br>看見你們的故事嗎？</h2>
+      <div class="cards" id="shSeg">
+        <button type="button" class="card" data-sh="願意公開">
+          <svg class="ic" viewBox="0 0 32 32"><path d="M16 26c-7-5-11-8.6-11-13a5.5 5.5 0 0 1 11-1.6A5.5 5.5 0 0 1 27 13c0 4.4-4 8-11 13z"/></svg>
+          <span class="t">願意在莉絲社群分享</span>
+          <span class="gift">加贈精修照 2 張＋15 秒短片・價值 $5,400</span>
+          <span class="d">讓這段回憶，也溫暖到其他正在等待、正在陪伴的家庭。</span>
+        </button>
+        <button type="button" class="card" data-sh="不公開">
+          <svg class="ic" viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="13" rx="3"/><path d="M11 14v-3a5 5 0 0 1 10 0v3"/></svg>
+          <span class="t">留給我們自己就好</span>
+          <span class="d">影片只交給你們收藏，不對外公開。</span>
+        </button>
+      </div>
+    </div>
     <button class="btn solid" id="submitBtn">確認送出</button>
     <button class="btn ghost" id="backEdit">回去修改</button>
     <p class="note" id="sumNote">我們會依照你的選擇，在拍攝當天安排。</p>
     <div id="thanks" hidden>
       <p class="sub" id="thanksSub">已送出，我們收到你的選擇了。</p>
+      <div class="tbtns" id="cardBtns" hidden>
+        <button class="btn solid" id="cardCopy" hidden>複製圖片</button>
+        <button class="btn solid" id="cardSave">存成圖片</button>
+      </div>
+      <p class="note" id="pressHint" hidden>這支手機沒辦法直接存檔。請長按下面的卡片，選『儲存影像』或『加入照片』。</p>
+      <div class="cardbox" id="cardBox" hidden></div>
       <button class="btn ghost" id="cardBack">回去修改</button>
     </div>
   </section>
@@ -465,6 +535,144 @@ footer{font-style:italic;color:var(--accent)}
 <div class="toast" id="toast"></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><h3 id="mTitle"></h3><div id="mBox"></div><button class="x" id="mClose">關閉</button></div></div>
+<script>
+/* DEAR LIZ 選擇卡：把客人的選擇畫成一張 PNG（不用任何外部服務）
+   用法：
+     DLCard.render(data).then(function(blob){ ... })      // 畫好的 PNG
+     DLCard.save(blob, "DEAR LIZ 動態影像_王小美.png", {toast:fn, onPressHint:fn})
+   data 的格式：
+     {
+       title: "動態影像加購",                 // 卡片右上角的小標
+       name:  "王小美",
+       date:  "2026 年 12 月 20 日（日）",     // 已經排好的文字，沒有就留空字串
+       rows:  [["影片格式","直式 9:16"], ["影片種類","時光珍藏＋時光紀錄"], ...],
+       price: "$10,000",                      // 沒有就留空字串
+       groups:[{no:"01", title:"關於初次見面", qs:["題目一","題目二"]}, ...],  // 沒有就給 []
+       must:  ["必問題一"] 或 null,
+       note:  "補充說明",
+       footer:"請把這張圖片傳到 LINE 給 DEAR LIZ 客服"
+     }
+   頁面需要先載入 Google Fonts：Noto Serif TC（400/500/600）與 Bodoni Moda（400/500、italic 400）。 */
+(function(){
+var INK="#5b4743",SOFT="#a38c86",LINE_C="#f0d8d3",GOLD_T="#c48e86",PAPER="#fcf3f1",SHEET="#ffffff",ROSE="#d39a91",ACC="#c48e86";   /* 粉霧色系，和網頁一致 */
+var SER='"Noto Serif TC","Songti TC","PMingLiU",serif',LAT='"Cormorant Garamond",Georgia,serif';
+
+function allText(m){var t=[m.title,m.name,m.date,m.price,m.note,m.footer,"姓名拍攝日期費用訪談題目補充共題必問＋｜（）0123456789"];
+  m.rows.forEach(function(r){t.push(r[0],r[1])});m.groups.forEach(function(g){t.push(g.title);t=t.concat(g.qs)});if(m.must)t=t.concat(m.must);return t.join("")}
+/* 中文字型很大，Google Fonts 只會下載用到的字；先用卡片上真正出現的字去載，canvas 才不會畫成系統字 */
+function fontsReady(m){
+  if(!document.fonts||!document.fonts.load)return Promise.resolve();
+  var txt=allText(m);
+  return Promise.race([Promise.all([
+    document.fonts.load('400 40px "Noto Serif TC"',txt),document.fonts.load('500 40px "Noto Serif TC"',txt),document.fonts.load('600 40px "Noto Serif TC"',txt),
+    document.fonts.load('400 40px "Cormorant Garamond"',"0123456789,.$+·"),
+    document.fonts.load('italic 400 40px "Cormorant Garamond"',"DearLizMomentsinotfu·alittlefilmofus0123456789")]).catch(function(){}),
+    new Promise(function(r){setTimeout(r,4000)})]);
+}
+/* 中文逐字換行，英文單字和數字不拆開，標點不放行首 */
+function tokens(t){return String(t).match(/[A-Za-z0-9$,.:'+\-]+|\s+|[\s\S]/g)||[]}
+function wrap(ctx,t,maxW){
+  var out=[];String(t).split("\n").forEach(function(par){
+    var line="";tokens(par).forEach(function(tk){
+      var test=line+tk;
+      if(ctx.measureText(test).width<=maxW||!line){line=test;return}
+      if(/^\s+$/.test(tk)){out.push(line);line="";return}
+      if("，。、；：！？）」』…—".indexOf(tk)>=0&&line.length>1){out.push(line.slice(0,-1));line=line.slice(-1)+tk;return}
+      out.push(line.replace(/\s+$/,""));line=tk.replace(/^\s+/,"")});
+    out.push(line)});
+  return out}
+/* canvas 沒有字距，自己一個字一個字排 */
+function spaced(ctx,t,x,y,sp,align){
+  var chars=String(t).split(""),w=chars.reduce(function(a,c){return a+ctx.measureText(c).width},0)+sp*(chars.length-1);
+  var cx=align==="center"?x-w/2:align==="right"?x-w:x;ctx.textAlign="left";
+  chars.forEach(function(c){ctx.fillText(c,cx,y);cx+=ctx.measureText(c).width+sp});return w}
+/* 畫兩次：第一次只量高度（measure=true），第二次真的畫 */
+function drawCard(ctx,m,measure){
+  var W=1080,X0=48,X1=W-48,L=X0+64,R=X1-64,y,top=48;
+  var HAS_LS="letterSpacing" in ctx;
+  function f(w,s,fam){ctx.font=w+" "+s+"px "+(fam||SER);if(HAS_LS)ctx.letterSpacing=(s*.04).toFixed(2)+"px"}
+  function txt(t,x,yy,al,c){if(measure)return;ctx.fillStyle=c||INK;ctx.textAlign=al||"left";ctx.fillText(t,x,yy)}
+  function sp(t,x,yy,s,al,c){if(measure)return;ctx.fillStyle=c||INK;var o=HAS_LS?ctx.letterSpacing:"";if(HAS_LS)ctx.letterSpacing="0px";spaced(ctx,t,x,yy,s,al);if(HAS_LS)ctx.letterSpacing=o}
+  function rule(yy,w,c,dash){if(measure)return;ctx.save();ctx.strokeStyle=c||ROSE;ctx.lineWidth=w||2;if(dash)ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(R,yy);ctx.stroke();ctx.restore()}
+  function deco(yy){if(measure)return;ctx.save();ctx.strokeStyle=ROSE;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W/2-190,yy);ctx.lineTo(W/2-30,yy);ctx.moveTo(W/2+30,yy);ctx.lineTo(W/2+190,yy);ctx.stroke();ctx.beginPath();ctx.arc(W/2,yy,7,0,Math.PI*2);ctx.stroke();ctx.restore()}
+  ctx.textBaseline="alphabetic";
+  if(!measure){
+    ctx.fillStyle=PAPER;ctx.fillRect(0,0,W,ctx.canvas.height);
+    ctx.save();ctx.shadowColor="rgba(196,142,134,.38)";ctx.shadowBlur=36;ctx.shadowOffsetY=14;ctx.fillStyle=SHEET;ctx.fillRect(X0,top,X1-X0,ctx.canvas.height-top-48);ctx.restore();
+    ctx.strokeStyle=LINE_C;ctx.lineWidth=2;ctx.strokeRect(X0+1,top+1,X1-X0-2,ctx.canvas.height-top-50);
+  }
+  y=top+112;
+  f("italic 400",36,LAT);sp("Dear Liz · Moments in Motion",W/2,y,2,"center",ACC);
+  y+=40;deco(y);
+  y+=92;f("600",46);sp(m.title||"我的選擇",W/2,y,7,"center");
+  y+=44;rule(y,1.4,LINE_C,[8,8]);
+  if(m.name||m.date){
+    y+=60;f("400",23);sp("姓名",L,y,6,"left",SOFT);
+    y+=62;f("500",46);txt(m.name||"　",L,y);
+    if(m.date){y+=62;f("400",23);sp("拍攝日期",L,y,6,"left",SOFT);y+=46;f("400",33);txt(m.date,L,y)}
+    y+=40;rule(y,1.6,LINE_C,[8,8]);
+  }
+  var LW=214,VX=L+LW,VW=R-VX;
+  m.rows.forEach(function(r){
+    f("400",33);var ls=wrap(ctx,r[1],VW);
+    y+=62;f("400",23);sp(r[0],L,y-3,5,"left",SOFT);
+    f("400",33);ls.forEach(function(l,i){txt(l,VX,y+i*50)});
+    y+=(ls.length-1)*50+32;rule(y,1.4,LINE_C,[8,8]);
+  });
+  if(m.price){
+    y+=84;f("400",25);sp("費用",L,y-6,8,"left",SOFT);f("600",60);txt(m.price,R,y,"right",ACC);
+    y+=36;rule(y,1.6,LINE_C,[8,8]);
+  }
+  y+=76;f("400",24);txt(m.footer||"請把這張圖片傳到 LINE 群組給我們",W/2,y,"center",SOFT);
+  y+=46;f("italic 400",26,LAT);sp("a little film of us",W/2,y,2,"center",ACC);
+  y+=56;
+  return y+48;
+}
+function toBlob(c){return new Promise(function(res){
+  function fromData(){try{var d=c.toDataURL("image/png"),b=atob(d.split(",")[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);res(new Blob([a],{type:"image/png"}))}catch(e){res(null)}}
+  try{c.toBlob(function(b){b?res(b):fromData()},"image/png")}catch(e){fromData()}})}
+function norm(d){return{title:d.title||"",name:d.name||"",date:d.date||"",rows:d.rows||[],price:d.price||"",groups:d.groups||[],must:d.must&&d.must.length?d.must:null,note:(d.note||"").trim(),footer:d.footer||""}}
+function render(data){
+  var m=norm(data);
+  return fontsReady(m).then(function(){
+    var c=document.createElement("canvas");c.width=1080;c.height=400;var ctx=c.getContext("2d");
+    c.height=Math.ceil(drawCard(ctx,m,true));ctx=c.getContext("2d");drawCard(ctx,m,false);
+    return toBlob(c)});
+}
+
+/* ── 存圖：系統分享 → Claude 存檔功能 → 下載 → 長按 ── */
+var DL=null;
+try{if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){DL=d||null},function(){})}catch(e){}
+function canCopy(){return !!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write)}
+/* 複製圖片：iPhone Safari 要在按鈕的 click 裡「直接」呼叫，不能先 await 別的東西 */
+function copy(blob){
+  if(!canCopy())return Promise.reject(new Error("no-clipboard"));
+  return navigator.clipboard.write([new ClipboardItem({"image/png":Promise.resolve(blob)})]);
+}
+function save(blob,name,o){
+  o=o||{};var toast=o.toast||function(){},hint=o.onPressHint||function(){};
+  var file=null;try{file=new File([blob],name,{type:"image/png"})}catch(e){}
+  var can=false;try{can=!!(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+  if(can){
+    try{return navigator.share({files:[file]}).then(function(){toast("圖片已存好，傳到 LINE 群組就完成囉")},function(err){if(err&&err.name==="AbortError")return;return viaFallback(blob,name,toast,hint)})}catch(e){}
+  }
+  return viaFallback(blob,name,toast,hint);
+}
+function viaFallback(blob,name,toast,hint){
+  if(DL){
+    return DL.save({filename:name,data:blob}).then(function(){toast("圖片已存好，傳到 LINE 群組就完成囉")},function(err){
+      var c=err&&err.code;if(c==="declined")return;
+      if(c==="rate_limited"){toast("請稍等一下再按一次");return}
+      hint()});
+  }
+  /* 一般網頁：電腦直接下載；手機瀏覽器多半也能下載，不行就請客人長按 */
+  var isPhone=/iPhone|iPad|Android/i.test(navigator.userAgent);
+  if(!isPhone){try{var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("圖片已下載");return Promise.resolve()}catch(e){}}
+  hint();return Promise.resolve();
+}
+window.DLCard={render:render,save:save,copy:copy,canCopy:canCopy};
+})();
+</script>
 <script>
 var PREG_BANK=[
 {t:"初次相遇的期待",d:"關於知道寶寶到來的那一刻，以及還沒見面就有的愛。",q:[
@@ -713,6 +921,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function pickCount(){var n=0;for(var k in S.picks){if(S.picks[k])n++}return n}
 function themeCount(ti){return THEMES[ti]&&S.picks[THEMES[ti].t]?1:0}
 var BDIRS={};
+function markSh(){document.querySelectorAll("#shSeg [data-sh]").forEach(function(b){b.classList.toggle("pick",b.getAttribute("data-sh")===S.share)})}
 /* 商業題：只有客人同意在莉絲社群分享時，才會出現在銷售專屬頁。題目可自行修改 */
 var BIZ=[
 "你是怎麼認識 Dear Liz 的？",
@@ -763,7 +972,7 @@ function afterGear(){return noShare()?"s-sum":"s-share"}
 function price(){var base=S.type==="時光珍藏＋時光紀錄"?8000:6000;return base+(S.gear==="單眼相機"?2000:0)}
 function money(n){return "$"+n.toLocaleString("en-US")}
 $("gearCards").addEventListener("click",function(e){var c=e.target.closest("[data-gear]");if(!c)return;S.gear=c.getAttribute("data-gear");save();markCards();setTimeout(function(){go(afterGear())},260)});
-function noShare(){return S.type==="時光紀錄"}
+function noShare(){return true}   /* 「是否願意分享」先拿掉；要恢復時改回 S.type==="時光紀錄" */
 function renderShoot(){
   $("shootCards").innerHTML=Object.keys(SETS).map(function(k){var s=SETS[k];
     return '<button class="card'+(S.shoot===k?' pick':'')+'" data-shoot="'+esc(k)+'"><span class="t">'+esc(k)+'</span><span class="e">'+esc(s.tag)+'</span><span class="d">'+esc(s.d)+'</span></button>'}).join("");
@@ -852,6 +1061,7 @@ function renderSum(){
   if(isI)rows=[["寫真類型",S.shoot||"未選"],["聊天方向","共 "+pickCount()+" 個"]];
   else{rows=[["影片比例",S.ori||"未選"],["影片類型",S.type||"未選"],["拍攝器材",S.gear||"未選"]];if(!noShare())rows.push(["公開分享",S.share==="願意公開"?"願意在莉絲社群分享（加贈精修照 2 張＋15 秒短片）":(S.share||"未選")])}
   if(!QMODE)rows.push(["費用",money(price())]);
+  $("shField").hidden=!QMODE;markSh();
   $("sumRows").innerHTML=rows.map(function(r){return '<div class="row"><span class="k">'+r[0]+'</span><span class="v">'+esc(r[1])+'</span></div>'}).join("");
   var h="";
   if(isI){
@@ -892,6 +1102,7 @@ function valid(){
   if(QMODE){
     if(!S.shoot||!pickCount()){toast("請至少選一個方向");go("s-themes");return false}
     if(!S.name||!S.date){toast("請先填寫姓名與拍攝日期");go("s-qcover");return false}
+    if(!S.share){toast("請選擇是否願意在莉絲社群分享");return false}
   }
   else{
     if(!S.ori){toast("請先選擇影片格式");go("s-ori");return false}
@@ -907,65 +1118,134 @@ var tt;function toast(m){var el=$("toast");el.textContent=m;el.classList.add("on
 var ENDPOINT="https://script.google.com/macros/s/AKfycbyqoUDDBWu0PvuvG0qNorZqFbuoqOBq3baE3BQxnzg_n0r26JdkNCDQo00UeWrNnh4a6A/exec";
 var ORDER_ID="";
 try{ORDER_ID=(new URLSearchParams(location.search).get("id")||"").replace(/[^A-Za-z0-9]/g,"")}catch(e){}
-var INFO=null;
-if(ENDPOINT&&ORDER_ID){
-  fetch(ENDPOINT+"?id="+encodeURIComponent(ORDER_ID)).then(function(r){return r.json()}).then(function(d){
-    if(!d||!d.ok)return;INFO=d;
-    if(d.name){S.name=d.name;$("fName").value=d.name}
-    if(d.date){S.date=d.date;$("fDate").value=d.date}
-    save();
-  }).catch(function(){});
+/* ── 送出後 ──
+   銷售頁（大家共用的連結）：畫一張選擇小卡，客人複製或存成圖片，傳到 LINE 群組。
+   選方向頁：資料自動送進試算表，只顯示已送出。 */
+var CARD_BLOB=null,CARD_URL="";
+function fmtDate(iso){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||"");if(!m)return iso||"";var d=new Date(+m[1],+m[2]-1,+m[3]);return m[1]+" 年 "+(+m[2])+" 月 "+(+m[3])+" 日（"+"日一二三四五六".charAt(d.getDay())+"）"}
+function cardData(){
+  return {title:"動態影像加購",name:"",date:"",
+    rows:[["影片比例",S.ori||""],["影片類型",S.type||""],["拍攝器材",S.gear==="單眼相機"?"單眼相機（加價 $2,000）":(S.gear||"")]].concat(noShare()?[]:[["公開分享",S.share==="願意公開"?"願意在莉絲社群分享（加贈精修照 2 張＋15 秒短片）":"留給我們自己就好"]]),
+    price:money(price()),groups:[],must:null,note:S.note||"",footer:"請把這張圖片傳到 LINE 群組給我們"};
 }
-/* ── 送出後 ── */
 function hideThanks(){
   if($("thanks").hidden)return;
-  $("thanks").hidden=true;
+  $("thanks").hidden=true;$("pressHint").hidden=true;$("cardBox").innerHTML="";CARD_URL="";CARD_BLOB=null;
   $("submitBtn").hidden=false;$("submitBtn").disabled=false;$("submitBtn").textContent="確認送出";$("backEdit").hidden=false;$("sumNote").hidden=false;
 }
 function showThanks(){
   $("submitBtn").hidden=true;$("backEdit").hidden=true;$("sumNote").hidden=true;
-  $("thanks").hidden=false;
+  $("thanks").hidden=false;$("pressHint").hidden=true;
   try{$("thanks").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}
+  if(QMODE){$("thanksSub").textContent="已送出，我們收到你的選擇了。";$("cardBtns").hidden=true;$("cardBox").hidden=true;return}
+  $("thanksSub").textContent="複製或存下這張小卡，傳到 LINE 群組給我們就完成囉。";
+  $("cardBtns").hidden=false;$("cardBox").hidden=false;
+  $("cardCopy").hidden=!(window.DLCard&&DLCard.canCopy());
+  $("cardBox").innerHTML="<p>正在畫你的選擇卡⋯</p>";
+  DLCard.render(cardData()).then(function(blob){
+    if(!blob){$("cardBox").innerHTML="<p>卡片畫不出來，請重新整理頁面再試一次。</p>";return}
+    CARD_BLOB=blob;
+    /* 預覽圖用 data: 網址（有些瀏覽器會擋 blob: 圖片）；存檔、複製仍用原本的 blob */
+    var fr=new FileReader();
+    fr.onload=function(){CARD_URL=String(fr.result);var img=new Image();img.alt="你的選擇卡";
+      img.onerror=function(){$("cardBox").innerHTML="<p>預覽顯示不出來，但按上面的「存成圖片」仍然可以存。</p>"};
+      img.src=CARD_URL;$("cardBox").innerHTML="";$("cardBox").appendChild(img)};
+    fr.onerror=function(){$("cardBox").innerHTML="<p>預覽顯示不出來，但按上面的「存成圖片」仍然可以存。</p>"};
+    fr.readAsDataURL(blob);
+  },function(){$("cardBox").innerHTML="<p>卡片畫不出來，請重新整理頁面再試一次。</p>"});
 }
+function doSave(){if(!CARD_BLOB){toast("卡片還在畫，請稍等一下");return}
+  DLCard.save(CARD_BLOB,"DEAR LIZ 動態影像.png",{toast:toast,onPressHint:function(){$("pressHint").hidden=false}})}
+$("cardCopy").addEventListener("click",function(){
+  if(!CARD_BLOB){toast("卡片還在畫，請稍等一下");return}
+  DLCard.copy(CARD_BLOB).then(function(){toast("已複製，到 LINE 群組長按輸入框，選『貼上』")},function(){doSave()});   /* iPhone 要在 click 裡直接呼叫 */
+});
+$("cardSave").addEventListener("click",doSave);
 $("cardBack").addEventListener("click",function(){hideThanks();go(QMODE?"s-themes":noShare()?"s-gear":"s-share")});
 $("submitBtn").addEventListener("click",function(){
   if(!valid())return;
+  if(!QMODE){showThanks();return}   /* 銷售頁不用送資料，直接畫卡片 */
   if(!ENDPOINT){toast("目前無法送出，請聯絡我們");return}
-  if(!QMODE&&!ORDER_ID){toast("這個連結不完整，請向我們索取專屬連結");return}
-  var btn=this,p={id:ORDER_ID,kind:QMODE?"questions":"order",name:S.name||"",date:S.date||""};
-  if(QMODE){p.shoot=S.shoot;p.count=pickCount();p.text=buildText();p.dirs=pickedByTheme().map(function(g){return g.t});p.note=S.note||""}
-  else{p.ori=S.ori;p.type=S.type;p.gear=S.gear;p.share=noShare()?"":S.share;p.price=price()}
+  var btn=this,p={id:ORDER_ID,kind:"questions",name:S.name||"",date:S.date||"",share:S.share||"",shoot:S.shoot,count:pickCount(),text:buildText(),dirs:pickedByTheme().map(function(g){return g.t}),note:S.note||""};
   btn.disabled=true;btn.textContent="送出中…";
   fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).then(function(){showThanks()},function(){
     btn.disabled=false;btn.textContent="確認送出";toast("送出失敗，請檢查網路後再試一次")});
 });
+$("shSeg").addEventListener("click",function(e){var b=e.target.closest("[data-sh]");if(!b)return;S.share=b.getAttribute("data-sh");save();markSh();hideThanks()});
 $("fName").value=S.name||"";$("fDate").value=S.date||"";
 $("fName").addEventListener("input",function(){S.name=this.value.trim();save();hideThanks()});
 $("fDate").addEventListener("input",function(){S.date=this.value;save();hideThanks()});
 markCards();
 if(BMODE){
-  /* 銷售題庫頁：完整題庫、只能看；連結有客人編號就標出客人選的方向 */
-  $("stepShoot").hidden=true;$("stepThemes").hidden=true;$("themesTitle").textContent="客人專屬提問清單";
-  $("shootBack").style.display="none";$("themesBack").style.display="none";
-  if(ENDPOINT&&ORDER_ID)fetch(ENDPOINT+"?id="+encodeURIComponent(ORDER_ID)).then(function(r){return r.json()}).then(function(d){
-    if(!d||!d.ok)return;
-    if(d.share==="願意公開"){
-      $("bizBox").innerHTML='<div class="h"><b>分享專屬題</b><span>客人願意在莉絲社群分享</span></div><p>只有同意公開分享的客人才問，這幾題可以剪進公開分享的影片。</p><ol>'+BIZ.map(function(q){return '<li>'+esc(q)+'</li>'}).join("")+'</ol>';
-      $("bizBox").hidden=false;
-    }
-    var L=[];function add(k,v){if(v)L.push("<div><b>"+k+"</b>"+esc(v)+"</div>")}
-    add("客人",[d.name,d.date,d.shoot].filter(Boolean).join("　・　"));
-    add("影片",[d.type,d.ori,d.gear].filter(Boolean).join("　・　"));
-    add("公開分享",d.share==="願意公開"?"願意在莉絲社群分享":d.share);
-    add("費用",d.price?("$"+Number(d.price).toLocaleString("en-US")):"");
-    add("補充",d.note);
-    if(L.length){$("osum").innerHTML=L.join("");$("osum").hidden=false}
-    if(!d.dirs||!d.dirs.length)return;
-    d.dirs.forEach(function(t){BDIRS[t]=true});
-    FILT={};THEMES.forEach(function(th,i){if(BDIRS[th.t])FILT[i]=true});
-    if(cur==="s-themes")renderThemes();
-  }).catch(function(){});
-  go(URL_SHOOT?"s-themes":"s-shoot");
+  /* 銷售訪談題目頁：輸入銷售密碼後，列出每一位客人送出的資料；點開看他選的方向與要問的題目 */
+  $("stepShoot").hidden=true;$("stepThemes").hidden=true;$("themesTitle").textContent="聊天題庫（銷售用）";
+  $("shootBack").setAttribute("data-go","s-team");
+  var TEAM_ROWS=[],TEAM_SK="dl-team-key";
+  function fmtTime(iso){var d=new Date(iso);if(isNaN(d))return "";return (d.getMonth()+1)+"/"+d.getDate()+" "+pad(d.getHours())+":"+pad(d.getMinutes())}
+  function qrow(r,k,q){var on=(r.asked||[]).indexOf(k)>=0;return '<label class="ck'+(on?' done':'')+'"><input type="checkbox" data-k="'+esc(k)+'"'+(on?' checked':'')+'><span>'+esc(q)+'</span></label>'}
+  function teamTotal(r){useSet(r.shoot);var by={},n=0;THEMES.forEach(function(t){by[t.t]=t});(r.dirs||[]).forEach(function(t){if(by[t])n+=by[t].q.length});return n+(r.share==="願意公開"?BIZ.length:0)+(MUST?MUST.length:0)}
+  function askedN(r){return (r.asked||[]).length}
+  function detailHtml(r){
+    useSet(r.shoot);
+    var dirs=r.dirs||[],by={},h="";
+    THEMES.forEach(function(t){by[t.t]=t});
+    dirs.forEach(function(t,i){var th=by[t];
+      h+='<div class="dgrp"><h4><i>'+pad(i+1)+'</i>'+esc(t)+'</h4>'+(th?th.q.map(function(q,j){return qrow(r,t+"#"+j,q)}).join(""):'')+'</div>'});
+    if(!dirs.length)h+='<div class="dgrp"><p>這位客人沒有選方向。</p></div>';
+    if(r.share==="願意公開")h+='<div class="dgrp"><h4>分享專屬題</h4><p>客人願意在莉絲社群分享，記得問：</p>'+BIZ.map(function(q,j){return qrow(r,"分享專屬題#"+j,q)}).join("")+'</div>';
+    if(MUST)h+='<div class="dgrp"><h4>固定必問（最後收尾）</h4>'+MUST.map(function(q,j){return qrow(r,"必問#"+j,q)}).join("")+'</div>';
+    if(r.note)h+='<div class="dgrp"><h4>客人補充</h4><p>'+esc(r.note)+'</p></div>';
+    h+='<button class="btn ghost donebtn" data-done="'+(r.done?'0':'1')+'">'+(r.done?'移回進行中':'標記為已拍攝完畢')+'</button>';
+    return h}
+  var DONE_OPEN=false;
+  function cardHtml(r,i){
+    return '<div class="tcard'+(r.done?' fin':'')+'" data-c="'+i+'"><button class="thead" data-t="'+i+'"><span class="tn">'+esc(r.name||"（未填姓名）")+'</span><span class="tm">'+esc([r.date?fmtDate(r.date):"",r.shoot].filter(Boolean).join("　・　"))+'</span><span class="tb">'+(r.share==="願意公開"?'<span class="sh">願意在莉絲社群分享</span>':'')+
+      '<span>'+((r.dirs||[]).length)+' 個方向</span><span class="pg">已問 '+askedN(r)+' / '+teamTotal(r)+'</span><span>'+esc(fmtTime(r.time))+' 送出</span></span></button><div class="tbody" hidden></div></div>'}
+  function renderTeam(){
+    var act=[],fin=[];TEAM_ROWS.forEach(function(r,i){(r.done?fin:act).push(i)});
+    $("teamCount").textContent=TEAM_ROWS.length?("進行中 "+act.length+" 位・已拍攝完畢 "+fin.length+" 位。最新的在最上面，點一位看他選的方向和要問的題目。"):"還沒有客人送出。";
+    var h=act.map(function(i){return cardHtml(TEAM_ROWS[i],i)}).join("");
+    if(!act.length&&TEAM_ROWS.length)h+='<p class="sub">目前沒有進行中的客人。</p>';
+    if(fin.length)h+='<div class="doneBox"><button class="doneT" id="doneToggle">已拍攝完畢（'+fin.length+'）<i>'+(DONE_OPEN?'－':'＋')+'</i></button><div id="doneList"'+(DONE_OPEN?'':' hidden')+'>'+fin.map(function(i){return cardHtml(TEAM_ROWS[i],i)}).join("")+'</div></div>';
+    $("teamList").innerHTML=h;
+  }
+  function loadTeam(key,silent){
+    if(!ENDPOINT){toast("尚未設定接收網址");return}
+    fetch(ENDPOINT+"?action=list&key="+encodeURIComponent(key)).then(function(r){return r.json()}).then(function(d){
+      if(!d||!d.ok){try{sessionStorage.removeItem(TEAM_SK)}catch(e){}$("teamGate").hidden=false;$("teamBody").hidden=true;if(!silent)toast("密碼不正確，或接收程式還沒更新");return}
+      try{sessionStorage.setItem(TEAM_SK,key)}catch(e){}
+      TEAM_ROWS=d.rows||[];$("teamGate").hidden=true;$("teamBody").hidden=false;renderTeam();
+    }).catch(function(){toast("連不上，請檢查網路後再試一次")});
+  }
+  $("tGo").addEventListener("click",function(){var k=$("tKey").value.trim();if(!k){toast("請輸入密碼");return}loadTeam(k)});
+  $("tKey").addEventListener("keydown",function(e){if(e.key==="Enter")$("tGo").click()});
+  $("tRefresh").addEventListener("click",function(){var k="";try{k=sessionStorage.getItem(TEAM_SK)||""}catch(e){}if(k)loadTeam(k)});
+  $("tBank").addEventListener("click",function(){go("s-shoot")});
+  $("teamList").addEventListener("click",function(e){
+    if(e.target.closest("#doneToggle")){DONE_OPEN=!DONE_OPEN;renderTeam();return}
+    var d=e.target.closest("[data-done]");
+    if(d){
+      var card=d.closest(".tcard"),r=TEAM_ROWS[+card.getAttribute("data-c")],on=d.getAttribute("data-done")==="1";
+      r.done=on;var key="";try{key=sessionStorage.getItem(TEAM_SK)||""}catch(x){}
+      fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({kind:"done",key:key,id:r.id,done:on})}).catch(function(){toast("沒有存到，請檢查網路")});
+      if(on)DONE_OPEN=DONE_OPEN;renderTeam();toast(on?"已移到「已拍攝完畢」":"已移回進行中");return}
+    var b=e.target.closest("[data-t]");if(!b)return;
+    var c=b.closest(".tcard"),body=c.querySelector(".tbody"),open=body.hidden;
+    if(open&&!body.innerHTML)body.innerHTML=detailHtml(TEAM_ROWS[+b.getAttribute("data-t")]);
+    body.hidden=!open;c.classList.toggle("open",open)});
+  $("teamList").addEventListener("change",function(e){
+    var cb=e.target.closest("input[data-k]");if(!cb)return;
+    var card=cb.closest(".tcard"),r=TEAM_ROWS[+card.getAttribute("data-c")],k=cb.getAttribute("data-k");
+    r.asked=r.asked||[];var at=r.asked.indexOf(k);
+    if(cb.checked&&at<0)r.asked.push(k);if(!cb.checked&&at>=0)r.asked.splice(at,1);
+    cb.closest(".ck").classList.toggle("done",cb.checked);
+    card.querySelector(".pg").textContent="已問 "+askedN(r)+" / "+teamTotal(r);
+    var key="";try{key=sessionStorage.getItem(TEAM_SK)||""}catch(x){}
+    fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({kind:"ask",key:key,id:r.id,asked:r.asked})}).catch(function(){toast("打勾沒有存到，請檢查網路")});
+  });
+  var k0="";try{k0=sessionStorage.getItem(TEAM_SK)||""}catch(e){}
+  go("s-team");
+  if(k0)loadTeam(k0,true);
 }else if(QMODE){
   $("stepShoot").innerHTML="step <b>01</b>";$("stepThemes").innerHTML="step <b>02</b>";
   $("shootBack").setAttribute("data-go","s-qcover");
