@@ -266,6 +266,7 @@ footer{font-style:italic;color:var(--accent)}
 .thead .tm{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.8}
 .thead .tb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .thead .tb span{padding:1px 10px;border-radius:99px;background:var(--soft);color:var(--accent);font-size:12px;letter-spacing:.06em}
+.thead .tb span.nt{background:#f3e7d6;color:#8a6234}
 .thead .tb span.sh{background:var(--rose);color:#fff}
 .tbody{padding:2px 16px 16px;border-top:1px dashed var(--line)}
 .dgrp{margin-top:14px}
@@ -281,7 +282,31 @@ footer{font-style:italic;color:var(--accent)}
 .dgrp .ck{display:flex;gap:10px;align-items:flex-start;margin:0;padding:9px 0;border-bottom:1px dashed #f0d8d3;font-size:14.5px;line-height:1.8;cursor:pointer}
 .dgrp .ck:last-child{border-bottom:0}
 .dgrp .ck input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--rose)}
-.dgrp .ck.done span{color:var(--muted);text-decoration:line-through}
+.dgrp .ck .b{flex:1;min-width:0}
+.dgrp .ck.done .t{color:var(--muted);text-decoration:line-through}
+.dgrp .ck .why{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.dgrp .ck .why em{font-style:normal;padding:0 8px;border-radius:99px;background:var(--soft);color:var(--accent);font-size:11.5px}
+.star{display:inline-block;margin-right:5px;padding:0 6px;border-radius:6px;background:var(--rose);color:#fff;font-size:11px;font-weight:700}
+.reg{margin-top:20px;border-radius:18px;overflow:hidden;border:2px solid var(--rose)}
+.reg .regh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;width:100%;padding:10px 14px;border:0;background:var(--soft);font:inherit;font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--accent);text-align:left;cursor:pointer}
+.reg .regh i{margin-left:auto;align-self:center;font-style:normal;font-family:var(--en);font-size:20px;font-weight:400;line-height:1}
+.reg.collapsed .regb{display:none}
+.reg .regh span{font-size:12.5px;font-weight:400;letter-spacing:.06em;color:var(--muted)}
+.reg .regb{padding:2px 14px 14px}
+.reg.biz{border-color:#5b4743}
+.reg.biz .regh{background:#5b4743;color:#fff}
+.reg.biz .regh span{color:#e8d8d4}
+.reg.cus{border:2px dashed #b88a5a}
+.reg.cus .regh{background:#f3e7d6;color:#8a6234}
+.reg.cus .regh span{color:#a58763}
+.reg.cus .note2{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fbf6ee;font-size:13.5px;line-height:1.85}
+.reg.cus .note2 b{color:#8a6234}
+.addq{margin-top:12px;display:grid;gap:8px}
+.addq textarea{width:100%;min-height:64px;padding:10px 12px;border:1.3px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:14.5px;line-height:1.8;color:var(--ink);resize:vertical}
+.addq textarea:focus{outline:0;border-color:var(--rose)}
+.addq .btn{margin:0}
+.xdel{flex:none;align-self:flex-start;padding:2px 10px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--muted);font-size:12px}
+.seg2{margin:14px 0 0;padding:5px 12px;border-radius:12px;background:var(--soft);font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
 .thead .tb span.pg{background:#fff;border:1px solid var(--rose);color:var(--accent)}
 .dgrp p{margin:6px 0 0;font-size:14px;line-height:1.9}
 #shField{margin-top:34px}
@@ -322,7 +347,8 @@ footer{font-style:italic;color:var(--accent)}
 .tgrp .all{flex:none;border:0;background:none;color:var(--accent);font-size:12.5px;letter-spacing:.1em;text-decoration:underline;text-underline-offset:5px}
 .card .tip{display:inline-block;text-wrap:balance;margin-top:2px;padding:4px 12px;border-radius:12px;background:var(--soft);color:var(--accent);font-size:12.5px;letter-spacing:.06em;line-height:1.7}
 .card.pick:has(.vbtn)::after{top:22px;right:58px}
-.card .vbtn{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:5px;width:34px;height:34px;justify-content:center;border:1.2px solid var(--rose);border-radius:50%;background:#fff;color:var(--accent);cursor:pointer}
+.card .vbtn{position:absolute;top:14px;right:14px;display:none;align-items:center;gap:5px;width:34px;height:34px;justify-content:center;border:1.2px solid var(--rose);border-radius:50%;background:#fff;color:var(--accent);cursor:pointer}
+.card .vbtn.has{display:inline-flex}
 .card .vbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(47,45,42,.55)}
 .modal.on{display:grid}
@@ -417,10 +443,11 @@ footer{font-style:italic;color:var(--accent)}
         <span class="d">單純收錄拍攝當天的側拍畫面，搭配配樂，自然記錄花絮與一家人的互動。</span>
       </button>
       <button class="card" data-type="時光珍藏＋時光紀錄">
+        <span class="vbtn" role="button" tabindex="0" data-sample="both" aria-label="看時光珍藏＋時光紀錄範例影片"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span>
         <svg class="ic" viewBox="0 0 32 32"><rect x="4" y="7" width="17" height="13" rx="2"/><path d="M10 24h14a2 2 0 0 0 2-2V12"/><path d="M10 11.5l6 2.5-6 2.5z"/></svg>
         <span class="t">時光珍藏＋時光紀錄</span><span class="e">Interview + Behind the Scenes</span>
         <span class="price">$8,000</span>
-        <span class="d">一支留下你們的聲音，一支留下那天的模樣。兩支影片，一起珍藏。</span>
+        <span class="d">一支，收藏當天最真實的聲音與畫面，留下你們親口說出的感動。<br>一支，搭配音樂與純粹的側拍片段，重溫當天每個溫暖瞬間。<br>兩種不同的視角，收藏同一天的美好回憶。</span>
       </button>
     </div>
     <button class="back" data-go="s-ori">回上一步</button>
@@ -715,6 +742,11 @@ SHOOTS["週歲寫真"]={tag:"第一年的成長",d:"陪你走過人生第一年�
  themes:[
 {t:"回顧這一年的成長",d:"陪你走過人生第一年，收藏每一個第一次。",q:["","","",""]},
 {t:"現在的你，已經長大了",d:"一歲的你，已經有自己的小堅持。",q:["","",""]}]};
+SHOOTS["兩三歲寫真"]={tag:"愈來愈有個性",d:"兩三歲的你，開始有自己的想法和口頭禪。",
+ must:[""],
+ themes:[
+{t:"說話好有趣",d:"他最近說的話，和那些只有你們家聽得懂的詞。",q:["","",""]},
+{t:"小小的堅持",d:"兩三歲的你，什麼事都想自己來。",q:["","",""]}]};
 SHOOTS["生日寫真"]={tag:"又長大了一歲",d:"又長大了一歲，記錄這一年的小改變與生日心願。",
  must:[""],
  themes:[
@@ -726,20 +758,32 @@ SHOOTS["家庭寫真"]={tag:"愛與陪伴",d:"記錄一家人在一起的樣子�
 {t:"我們家的故事",d:"記錄一家人在一起的樣子。",q:["","","",""]},
 {t:"關於家人的愛",d:"讓孩子知道自己一直被愛包圍。",q:["","",""]}]};
 
+SHOOTS["花束寫真"]={tag:"把自己變成一朵花",d:"穿上花束禮服，把此刻的自己，變成一朵盛開的花。",
+ must:[""],
+ themes:[
+{t:"穿上花的那一刻",d:"換上花束禮服、站在鏡子前的那一刻。",q:["","",""]},
+{t:"我像哪一朵花",d:"把自己想像成一朵花，會是什麼樣子。",q:["","",""]},
+{t:"想被記住的樣子",d:"想把盛開的自己，留給誰、留多久。",q:["","",""]}]};
+SHOOTS["個人寫真"]={tag:"此刻的自己",d:"這個階段的自己，值得被好好記下來。",
+ must:[""],
+ themes:[
+{t:"現在的我",d:"這個階段的自己，和今天為什麼想來拍。",q:["","",""]},
+{t:"給自己的一句話",d:"想對當時的自己，和未來的自己說的話。",q:["","",""]}]};
+
 /* 共同題庫：原本的 8 大主題＋原本的「對寶貝說」題，每一題各自標記適合哪些寫真。
    代碼：新＝新生兒、涎＝收涎、週＝週歲、家＝家庭（孕婦不套共同題，都是寶寶出生後的內容）。
    跟某寫真專屬題重複或太像的，那個寫真就不放。 */
-var CODE={"新":"新生兒寫真","涎":"收涎寫真","週":"週歲寫真","生":"生日寫真","家":"家庭寫真"};
+var CODE={"新":"新生兒寫真","涎":"收涎寫真","週":"週歲寫真","兩":"兩三歲寫真","生":"生日寫真","家":"家庭寫真"};
 var Q_FOR={
-"寫給未來的你":["新涎週生家","新涎週生家","新涎週生家","新涎週生家","新涎週生家","新涎週生家","新涎週生家","新涎週生家"],
-"現在的你，最可愛的模樣":["週生家","家","週生家","涎週生家","涎週生家","新涎週生家","家","週生家"],
-"我們家的小小幸福":["涎週生","新涎週生家","新涎週生家","新涎週生家","新涎週生","涎週生家","週生","新涎週生家"],
-"成為爸媽以後":["新涎週生家","涎週生家","新涎週生家","涎週生家","涎週生家","新涎週生家","新涎週生家","新涎週生家"],
-"關於愛與家人":["新涎週生","新涎週生家","新涎週生家","新涎週生家","新涎週生家","新涎週生家","新涎週生家","新涎週生家"],
-"給我們的未來一個約定":["新涎週生家","新涎週生家","新涎週生家","新涎週生家","新涎週生家","新涎週生家","週生家","新涎週生家"],
-"那些年，我想念的你":["新涎週生家","週生家","涎家","週生家","家","新涎週生家","涎週生家","新涎週生家"],
-"偷偷想對你說":["週生家","新涎週生家","涎週生家","新涎週生家","涎週生家","新涎週生家","新涎週生家","新涎週生家"],
-"想對寶貝說的話":["新涎週生家","新涎週生家","新涎週生家"]};
+"寫給未來的你":["新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家"],
+"現在的你，最可愛的模樣":["週兩生家","家","週兩生家","涎週兩生家","涎週兩生家","新涎週兩生家","家","週兩生家"],
+"我們家的小小幸福":["涎週兩生","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生","涎週兩生家","週兩生","新涎週兩生家"],
+"成為爸媽以後":["新涎週兩生家","涎週兩生家","新涎週兩生家","涎週兩生家","涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家"],
+"關於愛與家人":["新涎週兩生","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家"],
+"給我們的未來一個約定":["新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","週兩生家","新涎週兩生家"],
+"那些年，我想念的你":["新涎週兩生家","週兩生家","涎家","週兩生家","家","新涎週兩生家","涎週兩生家","新涎週兩生家"],
+"偷偷想對你說":["週兩生家","新涎週兩生家","涎週兩生家","新涎週兩生家","涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家"],
+"想對寶貝說的話":["新涎週兩生家","新涎週兩生家","新涎週兩生家"]};
 var COMMON=KIDS_THEMES.concat([
 {t:"想對寶貝說的話",d:"不用特別面對鏡頭，聊天時順口說給孩子聽的話。",q:["","",""]}]);
 function commonFor(name){
@@ -777,13 +821,17 @@ function themeCount(ti){return THEMES[ti]&&S.picks[THEMES[ti].t]?1:0}
 var BDIRS={};
 function markSh(){document.querySelectorAll("#shSeg [data-sh]").forEach(function(b){b.classList.toggle("pick",b.getAttribute("data-sh")===S.share)})}
 /* 商業題：只有客人同意在莉絲社群分享時，才會出現在銷售專屬頁。題目可自行修改 */
-var BIZ=["","","","","",""];   /* 銷售題庫頁：客人選了哪些方向 */
+/* 每題的「追問」：客人答不出來時，銷售接的一句（只在銷售題目頁顯示） */
+var FOLLOW={};
+var CLOSE_F="等對方說完，再問：還有什麼想補一句的嗎？";
+var BIZ=["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""];   /* 銷售題庫頁：客人選了哪些方向 */
 var CHECK='<svg viewBox="0 0 14 14"><path d="M3 7.2l2.6 2.6L11 4.4"/></svg>';
 var cur="s-cover";
 
 function go(id){
   document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("on",s.id===id)});
   cur=id;
+  if(id==="s-type")probeSamples();
   if(id==="s-shoot")renderShoot();
   if(id==="s-themes")renderThemes();
   if(id==="s-sum")renderSum();
@@ -803,7 +851,21 @@ $("oriCards").addEventListener("click",function(e){var c=e.target.closest("[data
 $("typeCards").addEventListener("click",function(e){var sb=e.target.closest("[data-sample]");if(sb){e.stopPropagation();openSample(sb.getAttribute("data-sample"));return}var c=e.target.closest("[data-type]");if(!c)return;S.type=c.getAttribute("data-type");save();markCards();setTimeout(function(){go(nextOf(S.type))},260)});
 /* 範例影片：放在 videos/ 資料夾。直式客人看「-v.mp4」、橫式客人看「-h.mp4」，
    例如 videos/sample-interview-v.mp4、videos/sample-record-h.mp4。沒檔案就顯示「範例影片準備中」。 */
-var SAMPLES={interview:{t:"時光珍藏・範例",file:"sample-interview"},record:{t:"時光紀錄・範例",file:"sample-record"}};
+var SAMPLES={interview:{t:"時光珍藏・範例",file:"sample-interview"},record:{t:"時光紀錄・範例",file:"sample-record"},both:{t:"時光珍藏＋時光紀錄・範例",file:"sample-both"}};
+/* 範例影片小圖示：videos/ 資料夾裡「真的有這支影片」才顯示，沒有就不出現。
+   檔名：sample-interview / sample-record / sample-both ＋ -v（直式）或 -h（橫式），例如 videos/sample-interview-h.mp4 */
+var SAMPLE_OK={};
+function probeSamples(){
+  var suf=S.ori==="橫式"?"-h":"-v";
+  document.querySelectorAll("[data-sample]").forEach(function(el){
+    var m=SAMPLES[el.getAttribute("data-sample")];if(!m)return;
+    var url="videos/"+m.file+suf+".mp4";
+    function mark(ok){SAMPLE_OK[url]=ok;el.classList.toggle("has",ok)}
+    if(url in SAMPLE_OK){mark(SAMPLE_OK[url]);return}
+    el.classList.remove("has");
+    try{fetch(url,{method:"HEAD"}).then(function(r){mark(r.ok)},function(){mark(false)})}catch(e){mark(false)}
+  });
+}
 function openSample(k){
   var m=SAMPLES[k],h=S.ori==="橫式";
   $("mTitle").textContent=m.t;
@@ -837,6 +899,13 @@ function renderChips(){
 }
 /* 每個方向的說明（客人頁顯示，取代範例題目）。標題要和題庫裡的主題名稱一模一樣 */
 var EXPLAIN={
+"說話好有趣":"聊聊他最近說過的話：讓你笑出來的那一句、愛掛在嘴邊的口頭禪，還有只有你們家聽得懂的自創詞。",
+"小小的堅持":"聊聊他什麼事一定要自己來、說「不要」的時候在堅持什麼，以及哪一次的堅持，讓你覺得他又長大了。",
+"穿上花的那一刻":"聊聊換上花束禮服、站在鏡子前的那一刻：你在想什麼、誰最先看到你，以及哪個細節讓你覺得自己真的變成了一朵花。",
+"我像哪一朵花":"聊聊如果把自己比成一朵花，你會是哪一種花、身邊的人怎麼說你，以及最近的你正處在含苞、盛開，還是等待下一次綻放。",
+"想被記住的樣子":"聊聊你最想把盛開的自己留給誰看、十年後翻到今天的自己會想起什麼，以及平常很少被看見的那一面。",
+"現在的我":"聊聊這個階段的自己：很怕以後會忘記的小事、讓你覺得這樣的自己也不錯的一天，以及今天為什麼想來拍。",
+"給自己的一句話":"聊聊如果可以回到一年前，你會對當時的自己說什麼，以及你想把今天的自己，留給未來的誰看。",
 "期待與祝福": "從得知寶寶到來的那一刻開始，聊聊你當時的心情、現在最期待的事，以及對寶寶最大的願望。這些還沒見面就已經存在的期待，會是他長大後最想聽見的第一段話。",
 "初次相遇的期待": "聊聊知道懷孕的那一刻、這段時間讓你特別有感覺的瞬間，以及想像第一次抱到寶寶時的心情。把還沒見面就有的愛，好好收進影片裡。",
 "我想像中的你": "聊聊你想像中的寶寶：長得像爸爸還是媽媽、會有什麼樣的個性，以及你特別期待他遺傳到的特質。等他長大後，會很愛聽你當時的想像。",
@@ -1030,24 +1099,52 @@ if(BMODE){
   $("shootBack").setAttribute("data-go","s-team");
   var TEAM_ROWS=[],TEAM_SK="dl-team-key";
   function fmtTime(iso){var d=new Date(iso);if(isNaN(d))return "";return (d.getMonth()+1)+"/"+d.getDate()+" "+pad(d.getHours())+":"+pad(d.getMinutes())}
-  function qrow(r,k,q){var on=(r.asked||[]).indexOf(k)>=0;return '<label class="ck'+(on?' done':'')+'"><input type="checkbox" data-k="'+esc(k)+'"'+(on?' checked':'')+'><span>'+esc(q)+'</span></label>'}
-  function teamTotal(r){useSet(r.shoot);var by={},n=0;THEMES.forEach(function(t){by[t.t]=t});(r.dirs||[]).forEach(function(t){if(by[t])n+=by[t].q.length});return n+(r.share==="願意公開"?BIZ.length:0)+(MUST?MUST.length:0)}
+  function qrow(r,k,q,f,u,star,a){
+    var on=(r.asked||[]).indexOf(k)>=0;
+    return '<label class="ck'+(on?' done':'')+'"><input type="checkbox" data-k="'+esc(k)+'"'+(on?' checked':'')+'><span class="b"><span class="t">'+(star?'<span class="star">★</span>':'')+esc(q)+'</span>'+
+      ((f||u||a)?'<span class="why">'+(u?'<em>'+esc(u)+'</em>':'')+(f?'→ 追問：'+esc(f):'')+(a?'<em>適用：'+esc(a)+'</em>':'')+'</span>':'')+'</span></label>'}
+  function sendTeam(o){var key="";try{key=sessionStorage.getItem(TEAM_SK)||""}catch(x){}o.key=key;
+    return fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).catch(function(){toast("沒有存到，請檢查網路")})}
+  function customRows(r){return (r.custom||[]).map(function(c){var k="特殊#"+c.i,on=(r.asked||[]).indexOf(k)>=0;
+    return '<label class="ck'+(on?' done':'')+'"><input type="checkbox" data-k="'+esc(k)+'"'+(on?' checked':'')+'><span class="b"><span class="t">'+esc(c.q)+'</span></span><button type="button" class="xdel" data-del="'+esc(c.i)+'">刪除</button></label>'}).join("")}
+  function bizCount(){return BIZ.filter(function(x){return x.q}).length}
+  function teamTotal(r){useSet(r.shoot);var by={},n=0;THEMES.forEach(function(t){by[t.t]=t});(r.dirs||[]).forEach(function(t){if(by[t])n+=by[t].q.length});return n+(r.share==="願意公開"?bizCount():0)+(MUST?1:0)+(r.custom||[]).length}
   function askedN(r){return (r.asked||[]).length}
+  var REGST={};try{REGST=JSON.parse(localStorage.getItem("dl-regst")||"{}")}catch(e){}
+  function regOpen(r,k){var v=REGST[r.id+"|"+k];return v!==0}
+  function regWrap(r,k,cls,title,sub,inner){var open=regOpen(r,k);
+    return '<div class="reg '+cls+(open?'':' collapsed')+'" data-rk="'+k+'"><button type="button" class="regh" data-reg="'+k+'">'+title+'<span>'+sub+'</span><i>'+(open?'－':'＋')+'</i></button><div class="regb">'+inner+'</div></div>'}
   function detailHtml(r){
     useSet(r.shoot);
-    var dirs=r.dirs||[],by={},h="";
+    var dirs=r.dirs||[],by={},share=r.share==="願意公開",hBiz="",hCus="",hKeep="";
     THEMES.forEach(function(t){by[t.t]=t});
+    /* 行銷用（商業題）：只有客人願意在莉絲社群分享才問，放在最上面，可以縮起來 */
+    if(share){
+      var qi=0,inner='<div class="dgrp"><p>訪談在妝髮時間進行，這一區的回答會剪成行銷用的短影音。挑 8 到 10 題，<span class="star">★</span> 的 3 題（開頭、中段、結尾）加上「留念用」最後的固定收尾，一定要問。</p>';
+      BIZ.forEach(function(x){
+        if(x.seg){inner+='<div class="seg2">'+esc(x.seg)+'</div>';return}
+        inner+=qrow(r,"分享專屬題#"+qi,x.q,x.f,x.u,x.s,x.a);qi++});
+      inner+='</div>';
+      hBiz=regWrap(r,"biz","biz","行銷用｜商業題","客人願意在莉絲社群分享，才問這一區",inner);
+    }
+    /* 特殊情況：客人的補充，加上銷售自己新增的客製題目 */
+    hCus=regWrap(r,"cus","cus","特殊情況","銷售可以自己新增客製題目",
+      (r.note?'<div class="note2"><b>客人補充：</b>'+esc(r.note)+'</div>':'<div class="note2" style="color:var(--muted)">這位客人沒有留補充。</div>')+
+      '<div class="dgrp"><p>客人有特殊情況（例如結婚十週年、想對彼此說感謝）時，在下面貼上或輸入題目，一行一題。</p><div class="cuslist">'+customRows(r)+'</div>'+
+      '<div class="addq"><textarea class="addta" aria-label="新增客製題目"></textarea><button type="button" class="btn ghost addbtn">新增題目</button></div></div>');
+    /* 留念用：媽媽想留給孩子的聲音 */
+    var k2="";
     dirs.forEach(function(t,i){var th=by[t];
-      h+='<div class="dgrp"><h4><i>'+pad(i+1)+'</i>'+esc(t)+'</h4>'+(th?th.q.map(function(q,j){return qrow(r,t+"#"+j,q)}).join(""):'')+'</div>'});
-    if(!dirs.length)h+='<div class="dgrp"><p>這位客人沒有選方向。</p></div>';
-    if(r.share==="願意公開")h+='<div class="dgrp"><h4>分享專屬題</h4><p>客人願意在莉絲社群分享，記得問：</p>'+BIZ.map(function(q,j){return qrow(r,"分享專屬題#"+j,q)}).join("")+'</div>';
-    if(MUST)h+='<div class="dgrp"><h4>固定必問（最後收尾）</h4>'+MUST.map(function(q,j){return qrow(r,"必問#"+j,q)}).join("")+'</div>';
-    if(r.note)h+='<div class="dgrp"><h4>客人補充</h4><p>'+esc(r.note)+'</p></div>';
+      k2+='<div class="dgrp"><h4><i>'+pad(i+1)+'</i>'+esc(t)+'</h4>'+(th?th.q.map(function(q,j){return qrow(r,t+"#"+j,q,FOLLOW[q],"","","")}).join(""):'')+'</div>'});
+    if(!dirs.length)k2+='<div class="dgrp"><p>這位客人沒有選方向。</p></div>';
+    if(MUST)k2+='<div class="dgrp"><h4>固定收尾（最後問這一題）</h4>'+qrow(r,"必問#0",MUST[0],CLOSE_F,"收尾",share?1:0,"")+'</div>';
+    hKeep=regWrap(r,"keep","keep","留念用","媽媽想留給孩子的聲音",k2);
+    var h=hBiz+hCus+hKeep;
     h+='<button class="btn ghost donebtn" data-done="'+(r.done?'0':'1')+'">'+(r.done?'移回進行中':'標記為已拍攝完畢')+'</button>';
     return h}
   var DONE_OPEN=false;
   function cardHtml(r,i){
-    return '<div class="tcard'+(r.done?' fin':'')+'" data-c="'+i+'"><button class="thead" data-t="'+i+'"><span class="tn">'+esc(r.name||"（未填姓名）")+'</span><span class="tm">'+esc([r.date?fmtDate(r.date):"",r.shoot].filter(Boolean).join("　・　"))+'</span><span class="tb">'+(r.share==="願意公開"?'<span class="sh">願意在莉絲社群分享</span>':'')+
+    return '<div class="tcard'+(r.done?' fin':'')+'" data-c="'+i+'"><button class="thead" data-t="'+i+'"><span class="tn">'+esc(r.name||"（未填姓名）")+'</span><span class="tm">'+esc([r.date?fmtDate(r.date):"",r.shoot].filter(Boolean).join("　・　"))+'</span><span class="tb">'+(r.share==="願意公開"?'<span class="sh">願意在莉絲社群分享</span>':'')+(r.note?'<span class="nt">有補充</span>':'')+
       '<span>'+((r.dirs||[]).length)+' 個方向</span><span class="pg">已問 '+askedN(r)+' / '+teamTotal(r)+'</span><span>'+esc(fmtTime(r.time))+' 送出</span></span></button><div class="tbody" hidden></div></div>'}
   function renderTeam(){
     var act=[],fin=[];TEAM_ROWS.forEach(function(r,i){(r.done?fin:act).push(i)});
@@ -1071,6 +1168,28 @@ if(BMODE){
   $("tBank").addEventListener("click",function(){go("s-shoot")});
   $("teamList").addEventListener("click",function(e){
     if(e.target.closest("#doneToggle")){DONE_OPEN=!DONE_OPEN;renderTeam();return}
+    var rg=e.target.closest("[data-reg]");
+    if(rg){
+      var rbox=rg.closest(".reg"),rcard=rg.closest(".tcard"),rr=TEAM_ROWS[+rcard.getAttribute("data-c")],rk=rg.getAttribute("data-reg");
+      var nowOpen=rbox.classList.contains("collapsed");rbox.classList.toggle("collapsed",!nowOpen);
+      rg.querySelector("i").textContent=nowOpen?"－":"＋";
+      REGST[rr.id+"|"+rk]=nowOpen?1:0;try{localStorage.setItem("dl-regst",JSON.stringify(REGST))}catch(x){}
+      return}
+    var ab=e.target.closest(".addbtn"),xb=e.target.closest("[data-del]");
+    if(ab||xb){
+      var card0=(ab||xb).closest(".tcard"),r0=TEAM_ROWS[+card0.getAttribute("data-c")];r0.custom=r0.custom||[];
+      if(ab){
+        var ta=card0.querySelector(".addta"),lines=ta.value.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean);
+        if(!lines.length){toast("請先輸入或貼上題目");return}
+        lines.forEach(function(q){r0.custom.push({i:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),q:q})});
+      }else{
+        var id=xb.getAttribute("data-del");r0.custom=r0.custom.filter(function(c){return c.i!==id});
+        r0.asked=(r0.asked||[]).filter(function(k){return k!=="特殊#"+id});
+      }
+      sendTeam({kind:"custom",id:r0.id,list:r0.custom});if(xb)sendTeam({kind:"ask",id:r0.id,asked:r0.asked});
+      card0.querySelector(".tbody").innerHTML=detailHtml(r0);
+      card0.querySelector(".pg").textContent="已問 "+askedN(r0)+" / "+teamTotal(r0);
+      return}
     var d=e.target.closest("[data-done]");
     if(d){
       var card=d.closest(".tcard"),r=TEAM_ROWS[+card.getAttribute("data-c")],on=d.getAttribute("data-done")==="1";
