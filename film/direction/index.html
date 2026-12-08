@@ -306,7 +306,9 @@ footer{font-style:italic;color:var(--accent)}
 .addq textarea:focus{outline:0;border-color:var(--rose)}
 .addq .btn{margin:0}
 .xdel{flex:none;align-self:flex-start;padding:2px 10px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--muted);font-size:12px}
-.seg2{margin:14px 0 0;padding:5px 12px;border-radius:12px;background:var(--soft);font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.seg2{display:flex;align-items:center;gap:8px;width:100%;margin:14px 0 0;padding:6px 12px;border:0;border-radius:12px;background:var(--soft);font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--accent);text-align:left;cursor:pointer}
+.seg2 i{margin-left:auto;font-style:normal;font-family:var(--en);font-size:18px;font-weight:400;line-height:1}
+.sg.collapsed .sgb{display:none}
 .thead .tb span.pg{background:#fff;border:1px solid var(--rose);color:var(--accent)}
 .dgrp p{margin:6px 0 0;font-size:14px;line-height:1.9}
 #shField{margin-top:34px}
@@ -783,9 +785,11 @@ var Q_FOR={
 "給我們的未來一個約定":["新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","週兩生家","新涎週兩生家"],
 "那些年，我想念的你":["新涎週兩生家","週兩生家","涎家","週兩生家","家","新涎週兩生家","涎週兩生家","新涎週兩生家"],
 "偷偷想對你說":["週兩生家","新涎週兩生家","涎週兩生家","新涎週兩生家","涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家"],
+"爸爸是我們的神隊友":["新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家","新涎週兩生家"],
 "想對寶貝說的話":["新涎週兩生家","新涎週兩生家","新涎週兩生家"]};
 var COMMON=KIDS_THEMES.concat([
-{t:"想對寶貝說的話",d:"不用特別面對鏡頭，聊天時順口說給孩子聽的話。",q:["","",""]}]);
+{t:"想對寶貝說的話",d:"不用特別面對鏡頭，聊天時順口說給孩子聽的話。",q:["","",""]},
+{t:"爸爸是我們的神隊友",d:"那些爸爸默默做的事，和想對他說的話。",q:["","","","","","","",""]}]);
 function commonFor(name){
   return COMMON.map(function(t){var codes=Q_FOR[t.t]||[];
     var qs=t.q.filter(function(q,i){var c=codes[i]||"";return c.split("").some(function(ch){return CODE[ch]===name})});
@@ -824,7 +828,7 @@ function markSh(){document.querySelectorAll("#shSeg [data-sh]").forEach(function
 /* 每題的「追問」：客人答不出來時，銷售接的一句（只在銷售題目頁顯示） */
 var FOLLOW={};
 var CLOSE_F="等對方說完，再問：還有什麼想補一句的嗎？";
-var BIZ=["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""];   /* 銷售題庫頁：客人選了哪些方向 */
+var BIZ=["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""];   /* 銷售題庫頁：客人選了哪些方向 */
 var CHECK='<svg viewBox="0 0 14 14"><path d="M3 7.2l2.6 2.6L11 4.4"/></svg>';
 var cur="s-cover";
 
@@ -899,6 +903,7 @@ function renderChips(){
 }
 /* 每個方向的說明（客人頁顯示，取代範例題目）。標題要和題庫裡的主題名稱一模一樣 */
 var EXPLAIN={
+"爸爸是我們的神隊友":"聊聊爸爸在家裡默默做的事、讓你覺得很窩心的瞬間，以及想對他說的一句話。父親節的拍攝也很適合選這個方向。",
 "說話好有趣":"聊聊他最近說過的話：讓你笑出來的那一句、愛掛在嘴邊的口頭禪，還有只有你們家聽得懂的自創詞。",
 "小小的堅持":"聊聊他什麼事一定要自己來、說「不要」的時候在堅持什麼，以及哪一次的堅持，讓你覺得他又長大了。",
 "穿上花的那一刻":"聊聊換上花束禮服、站在鏡子前的那一刻：你在想什麼、誰最先看到你，以及哪個細節讓你覺得自己真的變成了一朵花。",
@@ -1107,8 +1112,16 @@ if(BMODE){
     return fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).catch(function(){toast("沒有存到，請檢查網路")})}
   function customRows(r){return (r.custom||[]).map(function(c){var k="特殊#"+c.i,on=(r.asked||[]).indexOf(k)>=0;
     return '<label class="ck'+(on?' done':'')+'"><input type="checkbox" data-k="'+esc(k)+'"'+(on?' checked':'')+'><span class="b"><span class="t">'+esc(c.q)+'</span></span><button type="button" class="xdel" data-del="'+esc(c.i)+'">刪除</button></label>'}).join("")}
-  function bizCount(){return BIZ.filter(function(x){return x.q}).length}
-  function teamTotal(r){useSet(r.shoot);var by={},n=0;THEMES.forEach(function(t){by[t.t]=t});(r.dirs||[]).forEach(function(t){if(by[t])n+=by[t].q.length});return n+(r.share==="願意公開"?bizCount():0)+(MUST?1:0)+(r.custom||[]).length}
+  /* 行銷用題目：依這位客人的寫真類型，只顯示適用的題（沒有 for 的題，每種都適用） */
+  function bizFor(r){var out=[],pend=null;
+    BIZ.forEach(function(x){
+      if(x.seg){pend=x;return}
+      if(x.for&&x.for.indexOf(r.shoot)<0)return;
+      if(pend){out.push(pend);pend=null}
+      out.push(x)});
+    return out}
+  function bizCount(r){return bizFor(r).filter(function(x){return x.q}).length}
+  function teamTotal(r){useSet(r.shoot);var by={},n=0;THEMES.forEach(function(t){by[t.t]=t});(r.dirs||[]).forEach(function(t){if(by[t])n+=by[t].q.length});return n+(r.share==="願意公開"?bizCount(r):0)+(MUST?1:0)+(r.custom||[]).length}
   function askedN(r){return (r.asked||[]).length}
   var REGST={};try{REGST=JSON.parse(localStorage.getItem("dl-regst")||"{}")}catch(e){}
   function regOpen(r,k){var v=REGST[r.id+"|"+k];return v!==0}
@@ -1120,10 +1133,17 @@ if(BMODE){
     THEMES.forEach(function(t){by[t.t]=t});
     /* 行銷用（商業題）：只有客人願意在莉絲社群分享才問，放在最上面，可以縮起來 */
     if(share){
-      var qi=0,inner='<div class="dgrp"><p>訪談在妝髮時間進行，這一區的回答會剪成行銷用的短影音。挑 8 到 10 題，<span class="star">★</span> 的 2 題（開頭、結尾）加上「留念用」最後的固定收尾，共 3 題一定要問。</p>';
-      BIZ.forEach(function(x){
-        if(x.seg){inner+='<div class="seg2">'+esc(x.seg)+'</div>';return}
-        inner+=qrow(r,"分享專屬題#"+qi,x.q,x.f,x.u,x.s,x.a);qi++});
+      var bl=bizFor(r),ns=bl.filter(function(x){return x.s}).length;
+      var inner='<div class="dgrp"><p>訪談在妝髮時間進行，這一區的回答會剪成行銷用的短影音。挑 8 到 10 題，<span class="star">★</span> 的 '+ns+' 題加上「留念用」最後的固定收尾，共 '+(ns+1)+' 題一定要問。這裡只顯示適用於「'+esc(r.shoot)+'」的題目。</p>';
+      var si=0,sopen=false;
+      bl.forEach(function(x){
+        if(x.seg){
+          if(sopen)inner+='</div></div>';
+          var k="s"+(si++),op=regOpen(r,k);
+          inner+='<div class="sg'+(op?'':' collapsed')+'"><button type="button" class="seg2" data-reg="'+k+'">'+esc(x.seg)+'<i>'+(op?'－':'＋')+'</i></button><div class="sgb">';
+          sopen=true;return}
+        inner+=qrow(r,"分享專屬題#"+x.id,x.q,x.f,x.u,x.s,x.a)});
+      if(sopen)inner+='</div></div>';
       inner+='</div>';
       hBiz=regWrap(r,"biz","biz","行銷用｜商業題","客人願意在莉絲社群分享，才問這一區",inner);
     }
@@ -1170,7 +1190,7 @@ if(BMODE){
     if(e.target.closest("#doneToggle")){DONE_OPEN=!DONE_OPEN;renderTeam();return}
     var rg=e.target.closest("[data-reg]");
     if(rg){
-      var rbox=rg.closest(".reg"),rcard=rg.closest(".tcard"),rr=TEAM_ROWS[+rcard.getAttribute("data-c")],rk=rg.getAttribute("data-reg");
+      var rbox=rg.closest(".reg,.sg"),rcard=rg.closest(".tcard"),rr=TEAM_ROWS[+rcard.getAttribute("data-c")],rk=rg.getAttribute("data-reg");
       var nowOpen=rbox.classList.contains("collapsed");rbox.classList.toggle("collapsed",!nowOpen);
       rg.querySelector("i").textContent=nowOpen?"－":"＋";
       REGST[rr.id+"|"+rk]=nowOpen?1:0;try{localStorage.setItem("dl-regst",JSON.stringify(REGST))}catch(x){}
