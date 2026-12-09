@@ -307,6 +307,10 @@ footer{font-style:italic;color:var(--accent)}
 .addq .btn{margin:0}
 .xdel{flex:none;align-self:flex-start;padding:2px 10px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--muted);font-size:12px}
 .seg2{display:flex;align-items:center;gap:8px;width:100%;margin:14px 0 0;padding:6px 12px;border:0;border-radius:12px;background:var(--soft);font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--accent);text-align:left;cursor:pointer}
+.seg3{margin:14px 0 0;padding:5px 12px;border-radius:12px;background:var(--soft);font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.no{display:inline-block;min-width:22px;height:22px;margin-right:6px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;line-height:22px;text-align:center}
+.who{padding:1px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.1em}
+.who.inf{background:#5b4743;color:#fff}
 .seg2 i{margin-left:auto;font-style:normal;font-family:var(--en);font-size:18px;font-weight:400;line-height:1}
 .sg.collapsed .sgb{display:none}
 .thead .tb span.pg{background:#fff;border:1px solid var(--rose);color:var(--accent)}
@@ -828,7 +832,7 @@ function markSh(){document.querySelectorAll("#shSeg [data-sh]").forEach(function
 /* 每題的「追問」：客人答不出來時，銷售接的一句（只在銷售題目頁顯示） */
 var FOLLOW={};
 var CLOSE_F="等對方說完，再問：還有什麼想補一句的嗎？";
-var BIZ=["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""];   /* 銷售題庫頁：客人選了哪些方向 */
+var BIZ=["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""];   /* 銷售題庫頁：客人選了哪些方向 */
 var CHECK='<svg viewBox="0 0 14 14"><path d="M3 7.2l2.6 2.6L11 4.4"/></svg>';
 var cur="s-cover";
 
@@ -1104,30 +1108,106 @@ if(BMODE){
   $("shootBack").setAttribute("data-go","s-team");
   var TEAM_ROWS=[],TEAM_SK="dl-team-key";
   function fmtTime(iso){var d=new Date(iso);if(isNaN(d))return "";return (d.getMonth()+1)+"/"+d.getDate()+" "+pad(d.getHours())+":"+pad(d.getMinutes())}
-  function qrow(r,k,q,f,u,star,a){
+  function qrow(r,k,q,f,u,star,a,num){
     var on=(r.asked||[]).indexOf(k)>=0;
-    return '<label class="ck'+(on?' done':'')+'"><input type="checkbox" data-k="'+esc(k)+'"'+(on?' checked':'')+'><span class="b"><span class="t">'+(star?'<span class="star">★</span>':'')+esc(q)+'</span>'+
+    return '<label class="ck'+(on?' done':'')+'"><input type="checkbox" data-k="'+esc(k)+'"'+(on?' checked':'')+'><span class="b"><span class="t">'+(num?'<span class="no">'+num+'</span>':'')+(star?'<span class="star">★</span>':'')+esc(q)+'</span>'+
       ((f||u||a)?'<span class="why">'+(u?'<em>'+esc(u)+'</em>':'')+(f?'→ 追問：'+esc(f):'')+(a?'<em>適用：'+esc(a)+'</em>':'')+'</span>':'')+'</span></label>'}
   function sendTeam(o){var key="";try{key=sessionStorage.getItem(TEAM_SK)||""}catch(x){}o.key=key;
     return fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).catch(function(){toast("沒有存到，請檢查網路")})}
   function customRows(r){return (r.custom||[]).map(function(c){var k="特殊#"+c.i,on=(r.asked||[]).indexOf(k)>=0;
     return '<label class="ck'+(on?' done':'')+'"><input type="checkbox" data-k="'+esc(k)+'"'+(on?' checked':'')+'><span class="b"><span class="t">'+esc(c.q)+'</span></span><button type="button" class="xdel" data-del="'+esc(c.i)+'">刪除</button></label>'}).join("")}
   /* 行銷用題目：依這位客人的寫真類型，只顯示適用的題（沒有 for 的題，每種都適用） */
-  function bizFor(r){var out=[],pend=null;
+  function bizFor(r){var out=[],pend=null,inf=r.type==="網紅";
     BIZ.forEach(function(x){
       if(x.seg){pend=x;return}
+      if(x.w==="c"&&inf)return;
+      if(x.w==="i"&&!inf)return;
       if(x.for&&x.for.indexOf(r.shoot)<0)return;
       if(pend){out.push(pend);pend=null}
       out.push(x)});
     return out}
   function bizCount(r){return bizFor(r).filter(function(x){return x.q}).length}
-  function teamTotal(r){useSet(r.shoot);var by={},n=0;THEMES.forEach(function(t){by[t.t]=t});(r.dirs||[]).forEach(function(t){if(by[t])n+=by[t].q.length});return n+(r.share==="願意公開"?bizCount(r):0)+(MUST?1:0)+(r.custom||[]).length}
+  function teamTotal(r){if(r.type==="網紅")return ((r.inf&&r.inf.qs)||[]).length+((r.inf&&r.inf.bank)||[]).length+infBiz(r).filter(function(x){return x.q}).length+(r.custom||[]).length;useSet(r.shoot);var by={},n=0;THEMES.forEach(function(t){by[t.t]=t});(r.dirs||[]).forEach(function(t){if(by[t])n+=by[t].q.length});return n+(r.share==="願意公開"?bizCount(r):0)+(MUST?1:0)+(r.custom||[]).length}
   function askedN(r){return (r.asked||[]).length}
   var REGST={};try{REGST=JSON.parse(localStorage.getItem("dl-regst")||"{}")}catch(e){}
-  function regOpen(r,k){var v=REGST[r.id+"|"+k];return v!==0}
+  function regOpen(r,k){var v=REGST[r.id+"|"+k];return k==="bg"?v===1:v!==0}
   function regWrap(r,k,cls,title,sub,inner){var open=regOpen(r,k);
     return '<div class="reg '+cls+(open?'':' collapsed')+'" data-rk="'+k+'"><button type="button" class="regh" data-reg="'+k+'">'+title+'<span>'+sub+'</span><i>'+(open?'－':'＋')+'</i></button><div class="regb">'+inner+'</div></div>'}
+  function bizBlock(r,bl){
+    var inner="",si=0,sopen=false;
+    bl.forEach(function(x){
+      if(x.seg){
+        if(sopen)inner+='</div></div>';
+        var k="s"+(si++),op=regOpen(r,k);
+        inner+='<div class="sg'+(op?'':' collapsed')+'"><button type="button" class="seg2" data-reg="'+k+'">'+esc(x.seg)+'<i>'+(op?'－':'＋')+'</i></button><div class="sgb">';
+        sopen=true;return}
+      inner+=qrow(r,"分享專屬題#"+x.id,x.q,x.f,x.u,x.s,x.a)});
+    if(sopen)inner+='</div></div>';
+    return inner}
+  /* 網紅合作：行銷在網紅題目頁挑好的題目（客製題＋行銷題），銷售當天照著問 */
+  /* tmv："m" 妝髮時段、"c" 拍攝中或拍攝後（面對鏡頭）、不給＝全部 */
+  function infBiz(r,tmv){var ids=(r.inf&&r.inf.biz)||[],out=[],pend=null;
+    bizFor(r).forEach(function(x){
+      if(x.seg){pend=x;return}
+      if(ids.indexOf(x.id)<0)return;
+      if(tmv&&(x.tm==="m"?"m":"c")!==tmv)return;
+      if(pend){out.push(pend);pend=null}
+      out.push(x)});
+    return out}
+var PH_M=[["暖場：期待與感受","m1"],["客製題（依她的背景）","qs"],["面向題","ang"],["妝髮前後","m4"],["行銷補充題","x"]];
+  var PH_C=[["開場與拍攝意義","c1"],["客製題（依她的背景）","qs"],["感性時刻","emo"],["客人題庫方向題","bank"],["面向題","ang"],["服務與拍攝感受","c4"],["問孩子（有大孩子才問）","c5"],["行銷補充題","x"],["結尾","c7"]];
+  function phOf(seg,tm){
+    if(/^面向：/.test(seg))return "ang";
+    if(/^網紅：妝髮時段/.test(seg))return "m1";
+    if(/^網紅合作：開場/.test(seg))return "c1";
+  if(/^網紅：感性/.test(seg))return "emo";
+    if(/^網紅：拍攝中/.test(seg)||/^服務面/.test(seg))return "c4";
+    if(/^問大孩子/.test(seg))return "c5";
+    if(/^給別人的話/.test(seg))return "c7";
+    return tm==="m"?"m4":"c4"}
+  /* 把題目依「問問題的先後」排成幾個階段：品牌題依階段、客製題在中間、補充題在結尾題之前 */
+  function orderSlot(tmv,biz,qc,qx){
+    var defs=tmv==="m"?PH_M:PH_C,out=[];
+    defs.forEach(function(d){var it=d[1]==="qs"?qc:(d[1]==="x"?qx:biz.filter(function(b){return b.ph===d[1]}));
+      if(it.length)out.push({title:d[0],items:it})});
+    return out}
+  
+  function infItems(r,tmv){
+    var inf=r.inf||{},ids=inf.biz||[],biz=[],qc=[],qx=[],cur="";
+    bizFor(r).forEach(function(x){
+      if(x.seg){cur=x.seg;return}
+      if(ids.indexOf(x.id)<0||(x.tm==="m"?"m":"c")!==tmv)return;
+      biz.push({k:"分享專屬題#"+x.id,q:x.q,f:x.f,u:x.u,s:x.s,a:x.a,ph:phOf(cur,x.tm),src:"品牌"})});
+    if(tmv==="c")(inf.bank||[]).forEach(function(x,i){biz.push({k:"題庫#"+i,q:x.q,f:x.f,u:x.u,ph:"bank",src:"題庫"})});
+    (inf.qs||[]).forEach(function(x,i){
+      if((x.t==="m"?"m":"c")!==tmv)return;
+      (x.x?qx:qc).push({k:"網紅#"+i,q:x.q,f:x.f,u:"",src:x.x?"補充":"客製"})});
+    return orderSlot(tmv,biz,qc,qx)}
+  function infDetail(r){
+    var inf=r.inf||{},qs=inf.qs||[],hg="",hCus;
+    function nl(t){return esc(t).replace(/\n/g,"<br>")}
+    function slot(tmv,key,cls,title,sub,note){
+      var ph=infItems(r,tmv),inner='<div class="dgrp"><p>'+note+'</p>',n=0;
+      ph.forEach(function(p,pi){
+        inner+='<div class="seg3">'+"①②③④⑤⑥⑦".charAt(pi)+" "+esc(p.title)+'</div>';
+        p.items.forEach(function(it){inner+=qrow(r,it.k,it.q,it.f,it.u||it.src,it.s,it.a,++n)})});
+      if(!n)inner+='<p>這個時段行銷沒有放題目。</p>';
+      return regWrap(r,key,cls,title,sub,inner+'</div>')}
+    var h1=slot("m","infm","keep","妝髮時段｜輕鬆開場","不用面對鏡頭，聊期待與目前的感受","先聊對今天拍攝的期待和現在的心情暖場，前面的數字就是問的順序。");
+    var h2=slot("c","infc","biz","拍攝中或拍攝後｜面對鏡頭","較深入的題目，可以問拍攝感受","對著鏡頭問，前面的數字就是問的順序，結尾題最後問。");
+    var g=[];
+    if((inf.angles||[]).length)g.push('<div class="note2"><b>合作面向：</b>'+esc(inf.angles.join("、"))+'</div>');
+    if(inf.platform)g.push('<div class="note2"><b>平台／連結：</b>'+esc(inf.platform)+'</div>');
+    if(inf.bg)g.push('<div class="note2"><b>背景資料：</b>'+nl(inf.bg)+'</div>');
+    if(inf.brief)g.push('<div class="note2"><b>品牌這次想傳達：</b>'+nl(inf.brief)+'</div>');
+    if(inf.avoid)g.push('<div class="note2"><b>要避開的話題：</b>'+nl(inf.avoid)+'</div>');
+    hg=regWrap(r,"bg","cus","背景與合作重點","行銷填的資料，預設收起",g.join("")||'<div class="note2" style="color:var(--muted)">沒有填寫背景資料。</div>');
+    hCus=regWrap(r,"cus","cus","特殊情況","銷售可以自己新增題目",
+      '<div class="dgrp"><p>當天臨時想追加的題目，在下面貼上或輸入，一行一題。</p><div class="cuslist">'+customRows(r)+'</div>'+
+      '<div class="addq"><textarea class="addta" aria-label="新增客製題目"></textarea><button type="button" class="btn ghost addbtn">新增題目</button></div></div>');
+    return h1+h2+hCus+hg+'<button class="btn ghost donebtn" data-done="'+(r.done?'0':'1')+'">'+(r.done?'移回進行中':'標記為已拍攝完畢')+'</button>'}
   function detailHtml(r){
+    if(r.type==="網紅")return infDetail(r);
     useSet(r.shoot);
     var dirs=r.dirs||[],by={},share=r.share==="願意公開",hBiz="",hCus="",hKeep="";
     THEMES.forEach(function(t){by[t.t]=t});
@@ -1135,15 +1215,7 @@ if(BMODE){
     if(share){
       var bl=bizFor(r),ns=bl.filter(function(x){return x.s}).length;
       var inner='<div class="dgrp"><p>訪談在妝髮時間進行，這一區的回答會剪成行銷用的短影音。挑 8 到 10 題，<span class="star">★</span> 的 '+ns+' 題加上「留念用」最後的固定收尾，共 '+(ns+1)+' 題一定要問。這裡只顯示適用於「'+esc(r.shoot)+'」的題目。</p>';
-      var si=0,sopen=false;
-      bl.forEach(function(x){
-        if(x.seg){
-          if(sopen)inner+='</div></div>';
-          var k="s"+(si++),op=regOpen(r,k);
-          inner+='<div class="sg'+(op?'':' collapsed')+'"><button type="button" class="seg2" data-reg="'+k+'">'+esc(x.seg)+'<i>'+(op?'－':'＋')+'</i></button><div class="sgb">';
-          sopen=true;return}
-        inner+=qrow(r,"分享專屬題#"+x.id,x.q,x.f,x.u,x.s,x.a)});
-      if(sopen)inner+='</div></div>';
+      inner+=bizBlock(r,bl);
       inner+='</div>';
       hBiz=regWrap(r,"biz","biz","行銷用｜商業題","客人願意在莉絲社群分享，才問這一區",inner);
     }
@@ -1164,8 +1236,8 @@ if(BMODE){
     return h}
   var DONE_OPEN=false;
   function cardHtml(r,i){
-    return '<div class="tcard'+(r.done?' fin':'')+'" data-c="'+i+'"><button class="thead" data-t="'+i+'"><span class="tn">'+esc(r.name||"（未填姓名）")+'</span><span class="tm">'+esc([r.date?fmtDate(r.date):"",r.shoot].filter(Boolean).join("　・　"))+'</span><span class="tb">'+(r.share==="願意公開"?'<span class="sh">願意在莉絲社群分享</span>':'')+(r.note?'<span class="nt">有補充</span>':'')+
-      '<span>'+((r.dirs||[]).length)+' 個方向</span><span class="pg">已問 '+askedN(r)+' / '+teamTotal(r)+'</span><span>'+esc(fmtTime(r.time))+' 送出</span></span></button><div class="tbody" hidden></div></div>'}
+    return '<div class="tcard'+(r.done?' fin':'')+'" data-c="'+i+'"><button class="thead" data-t="'+i+'"><span class="tn">'+esc(r.name||"（未填姓名）")+'</span><span class="tm">'+esc([r.date?fmtDate(r.date):"",r.shoot].filter(Boolean).join("　・　"))+'</span><span class="tb"><span class="who'+(r.type==="網紅"?' inf':'')+'">'+(r.type==="網紅"?"網紅":"客人")+'</span>'+(r.share==="願意公開"?'<span class="sh">願意在莉絲社群分享</span>':'')+(r.note?'<span class="nt">有補充</span>':'')+
+      '<span>'+(r.type==="網紅"?(((r.inf&&r.inf.qs)||[]).length+' 題客製'):((r.dirs||[]).length+' 個方向'))+'</span><span class="pg">已問 '+askedN(r)+' / '+teamTotal(r)+'</span><span>'+esc(fmtTime(r.time))+' 送出</span></span></button><div class="tbody" hidden></div></div>'}
   function renderTeam(){
     var act=[],fin=[];TEAM_ROWS.forEach(function(r,i){(r.done?fin:act).push(i)});
     $("teamCount").textContent=TEAM_ROWS.length?("進行中 "+act.length+" 位・已拍攝完畢 "+fin.length+" 位。最新的在最上面，點一位看他選的方向和要問的題目。"):"還沒有客人送出。";
