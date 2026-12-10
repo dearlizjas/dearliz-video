@@ -86,7 +86,6 @@ details.th .in{padding:0 12px 8px}
         <label class="f">寫真類型<select id="shoot"></select></label>
       </div>
       <label class="f" id="shootOtherBox" hidden>手動輸入寫真類型<input type="text" id="shootOther" placeholder="例如：品牌形象寫真、情侶寫真"></label>
-      <label class="f">平台／連結（選填）<input type="text" id="platform" placeholder="IG、Threads、YouTube 連結"></label>
     </div>
 
     <div class="card">
@@ -98,7 +97,7 @@ details.th .in{padding:0 12px 8px}
 
     <div class="card">
       <h2><i>03</i>品牌行銷題</h2>
-      <p class="h">網紅是我們主動邀約，所以這裡不會出現「決定要拍」「還在猶豫」這類客人專用的題，另外有網紅專用的開場與推薦題。每題前面標示適合的時段：妝髮（輕鬆開場）或鏡頭（面對鏡頭）。預設勾選必問（★）和妝髮時段的「期待與感受」開場題，其他自己挑。</p>
+      <p class="h">網紅是我們主動邀約，所以這裡不會出現「決定要拍」「還在猶豫」這類客人專用的題，另外有網紅專用的開場與推薦題。每題前面標示適合的時段：妝髮（輕鬆開場）或鏡頭（面對鏡頭）。全部不預設勾選，由行銷自己挑。</p>
       <label class="f" style="margin-top:0">這次合作想帶出哪些面向？（可複選，選了才會出現對應的題目）</label>
       <div id="angs" class="chips"></div>
       <div class="cnt" id="bcnt"></div>
@@ -570,7 +569,7 @@ $("go").addEventListener("click",function(){var k=$("key").value.trim();if(!k){t
 $("key").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
 if(getKey())enter(getKey(),true);
 
-/* 行銷題：依寫真類型顯示，預設勾選必問 */
+/* 行銷題：依寫真類型顯示，全部不預設勾選 */
 var PICK={};
 var ANG={};
 function angName(seg){return /^面向：/.test(seg)?seg.replace(/^面向：/,""):""}
@@ -588,7 +587,7 @@ function renderAngs(){
   $("angs").innerHTML=angList().map(function(n){return '<button type="button" class="chip'+(ANG[n]?' on':'')+'" data-a="'+esc(n)+'">'+esc(n)+'</button>'}).join("")}
 $("angs").addEventListener("click",function(e){var c=e.target.closest("[data-a]");if(!c)return;var n=c.getAttribute("data-a");ANG[n]=!ANG[n];renderAngs();renderBiz()});
 function bizRow(x){
-  if(PICK[x.id]===undefined)PICK[x.id]=(x.s||(x.w==="i"&&x.tm==="m"))?1:0;
+  if(PICK[x.id]===undefined)PICK[x.id]=0;
   return '<label class="ck"><input type="checkbox" data-id="'+x.id+'"'+(PICK[x.id]?' checked':'')+'><span><span class="t">'+(x.s?'<span class="star">★</span>':'')+'<span class="tg'+(x.tm==="m"?'':' c')+'">'+(x.tm==="m"?"妝髮":"鏡頭")+'</span>'+esc(x.q)+'</span>'+(x.f?'<span class="w">→ 追問：'+esc(x.f)+(x.src?'　｜　'+esc(x.src):'')+'</span>':'')+'</span></label>'}
 function renderBiz(){
   var bl=bizList(),hm="",cur="";
@@ -746,7 +745,7 @@ $("send").addEventListener("click",function(){
   if(!date){toast("請選擇拍攝日期");$("date").focus();return}
   var ids=pickedIds();
   if(!qs.length&&!ids.length&&!bankPicked().length){toast("至少要有一題");return}
-  var p={kind:"influencer",key:getKey(),name:name,date:date,shoot:shootVal(),platform:$("platform").value.trim(),
+  var p={kind:"influencer",key:getKey(),name:name,date:date,shoot:shootVal(),platform:"",
     bg:"",brief:"",avoid:"",qs:qs,biz:ids,bank:bankPicked(),angles:angList().filter(function(n){return ANG[n]})};
   $("send").disabled=true;
   fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).then(function(){
