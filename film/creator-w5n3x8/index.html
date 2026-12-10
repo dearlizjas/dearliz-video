@@ -28,7 +28,9 @@ textarea{min-height:110px;resize:vertical}
 .btn{display:inline-block;margin-top:12px;padding:10px 20px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;letter-spacing:.1em;cursor:pointer}
 .btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--rose)}
 .btn.full{width:100%;padding:13px}
-.row2{display:flex;gap:10px}.row2>*{flex:1}
+.row2{display:flex;gap:10px}.row2>*{flex:1;min-width:0}
+@media(max-width:480px){.row2{flex-direction:column;gap:0}}
+input[type=date]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;min-height:46px}
 .seg{margin:14px 0 0;padding:5px 12px;border-radius:12px;background:var(--soft);font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
 .ck{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
 .ck input{flex:none;width:20px;height:20px;margin-top:5px;accent-color:var(--accent)}
@@ -74,7 +76,7 @@ details.th .in{padding:0 12px 8px}
   </div>
 
   <div id="main" hidden>
-    <p class="sub">行銷填網紅背景、決定題目，送出後，銷售頁會出現「網紅」，當天照著問。</p>
+    <p class="sub">行銷決定題目，送出後，銷售頁會出現「網紅」，當天照著問。</p>
 
     <div class="card">
       <h2><i>01</i>基本資料</h2>
@@ -83,27 +85,19 @@ details.th .in{padding:0 12px 8px}
         <label class="f">拍攝日期<input type="date" id="date"></label>
         <label class="f">寫真類型<select id="shoot"></select></label>
       </div>
+      <label class="f" id="shootOtherBox" hidden>手動輸入寫真類型<input type="text" id="shootOther" placeholder="例如：品牌形象寫真、情侶寫真"></label>
       <label class="f">平台／連結（選填）<input type="text" id="platform" placeholder="IG、Threads、YouTube 連結"></label>
     </div>
 
     <div class="card">
-      <h2><i>02</i>背景資料</h2>
-      <p class="h">貼上她的簡介、近期貼文、家庭狀況、風格等，越具體，產出的題目越貼近她。</p>
-      <label class="f">背景資料<textarea id="bg" placeholder="例如：兩歲男孩的媽媽，主要分享育兒與生活日常，最近剛結束一段創業，語氣溫柔直接……"></textarea></label>
-      <label class="f">品牌這次想傳達的重點（選填）<textarea id="brief" style="min-height:70px" placeholder="例如：想讓更多媽媽知道拍攝過程很放鬆、不需要會擺姿勢"></textarea></label>
-      <label class="f">要避開的話題（選填）<textarea id="avoid" style="min-height:70px" placeholder="例如：不聊前任、不聊體重"></textarea></label>
-    </div>
-
-    <div class="card">
-      <h2><i>03</i>產出客製題目</h2>
-      <p class="h">網頁沒辦法自己上網查人。按下面的按鈕會把背景和規則組成一段指令，貼到 Claude，把產出的題目貼回下面的框就可以。每行一題，格式是「題目｜追問｜妝髮」或「題目｜追問｜鏡頭」：妝髮是妝髮時段的輕鬆開場（不用面對鏡頭，聊期待與目前的感受），鏡頭是拍攝中或拍攝後（面對鏡頭）；沒寫時段的算鏡頭。也可以自己寫。</p>
-      <button type="button" class="btn ghost" id="copyPrompt">複製產題指令</button>
-      <label class="f">貼上或輸入題目（一行一題）<textarea id="qs" style="min-height:200px" placeholder="現在坐在這裡被打理，你的心情是什麼？｜是期待多一點，還是緊張多一點？｜妝髮"></textarea></label>
+      <h2><i>02</i>客製題目</h2>
+      <p class="h">想另外問的題目，直接寫在下面，一行一題。這些都是拍攝中或拍攝後面對鏡頭問的。</p>
+      <label class="f">題目<textarea id="qs" style="min-height:160px"></textarea></label>
       <div class="cnt" id="qcnt">目前 0 題</div>
     </div>
 
     <div class="card">
-      <h2><i>04</i>品牌行銷題</h2>
+      <h2><i>03</i>品牌行銷題</h2>
       <p class="h">網紅是我們主動邀約，所以這裡不會出現「決定要拍」「還在猶豫」這類客人專用的題，另外有網紅專用的開場與推薦題。每題前面標示適合的時段：妝髮（輕鬆開場）或鏡頭（面對鏡頭）。預設勾選必問（★）和妝髮時段的「期待與感受」開場題，其他自己挑。</p>
       <label class="f" style="margin-top:0">這次合作想帶出哪些面向？（可複選，選了才會出現對應的題目）</label>
       <div id="angs" class="chips"></div>
@@ -112,14 +106,14 @@ details.th .in{padding:0 12px 8px}
     </div>
 
     <div class="card">
-      <h2><i>05</i>客人題庫方向題</h2>
+      <h2><i>04</i>客人題庫方向題</h2>
       <p class="h">客人挑選的聊天方向，適合的也可以給網紅用。依上面選的寫真類型，列出可以選的方向，展開後勾選想用的題目，會排在「感性時刻」之後、面向題之前。</p>
       <div class="cnt" id="kcnt"></div>
       <div id="bank"></div>
     </div>
 
     <div class="card">
-      <h2><i>06</i>問題順序與其他問題</h2>
+      <h2><i>05</i>問題順序與其他問題</h2>
       <p class="h">上面選好、寫好的題目，會依「問問題的先後」排成下面的順序，前面的數字就是銷售當天問的順序。每個時段下面留了空格，可以自己補充其他問題，補充的題目會排在最後的結尾題之前。</p>
       <div class="seg">妝髮時段｜輕鬆開場</div>
       <div id="ordm"></div>
@@ -130,7 +124,7 @@ details.th .in{padding:0 12px 8px}
     </div>
 
     <div class="card">
-      <h2><i>07</i>給網紅確認</h2>
+      <h2><i>06</i>給網紅確認</h2>
       <p class="h">把上面排好的題目做成一張圖片，傳給網紅確認。妝髮時段輕鬆聊聊的題目不放在圖片上，只有拍攝中或拍攝後的題目與順序，不會出現客製、品牌等內部標示，也不會出現背景資料。</p>
       <label class="ck" style="border:0;padding:4px 0"><input type="checkbox" id="imgF"><span class="t" style="font-size:14px">圖片上也顯示每題的追問</span></label>
       <button type="button" class="btn ghost" id="mkImg">產生確認圖片</button>
@@ -171,6 +165,11 @@ var BIZ=[
 {id:"m02",q:"今天來拍攝，你最期待的是哪一個部分？",f:"是哪一個畫面，讓你特別期待？",u:"期待與感受",s:0,a:"",w:"i",tm:"m"},
 {id:"m03",q:"你之前有拍過類似的寫真嗎？今天最想嘗試的是什麼？",f:"為什麼想試這個？",u:"期待與感受",s:0,a:"",w:"i",tm:"m"},
 {id:"m04",q:"對於今天要拍的樣子，你心裡有先想像過嗎？",f:"你最想拍到的是什麼？",u:"期待與感受",s:0,a:"",w:"i",tm:"m"},
+{id:"m09",q:"你平常會留時間為自己打扮嗎？今天這樣被好好照顧，感覺怎麼樣？",f:"平常什麼時候會有這種感覺？",u:"此刻與期待",s:0,a:"",w:"i",tm:"m"},
+{id:"m10",q:"你有特別想留下的小細節嗎，像是手、笑容、背影？",f:"為什麼想留這個？",u:"此刻與期待",s:0,a:"",w:"i",tm:"m"},
+{id:"m11",q:"上一次全家正式合照是什麼時候？",f:"",u:"此刻與期待",s:0,a:"",for:["孕婦寫真", "新生兒寫真", "收涎寫真", "週歲寫真", "兩三歲寫真", "生日寫真", "家庭寫真"],w:"i",tm:"m"},
+{id:"m12",q:"平常在家拍孩子，最常遇到什麼狀況？今天哪裡不一樣？",f:"",u:"此刻與期待",s:0,a:"",for:["新生兒寫真", "收涎寫真", "週歲寫真", "兩三歲寫真", "生日寫真", "家庭寫真"],w:"i",tm:"m"},
+{id:"m13",q:"你對莉絲的第一印象是什麼？",f:"",u:"此刻與期待",s:0,a:"",w:"i",tm:"m"},
 {seg:"網紅合作：開場與拍攝意義（網紅專用，客人不會看到）"},
 {id:"i01",q:"請問你今天是來拍攝什麼呢？（請用完整的句子回答：「我們今天來拍攝＿＿＿＿寫真！」）",f:"（引導說出完整句子，剪輯開頭用）",u:"開頭（網紅）",s:1,a:"",w:"i",tm:"c"},
 {id:"i02",q:"孕婦寫真是替這段時間的自己和寶貝留下紀錄，對你來說，拍這一組的意義是什麼？",f:"你希望以後怎麼跟寶貝一起看這組照片？",u:"開頭（拍攝意義）",s:0,a:"網紅合作：孕婦寫真",for:["孕婦寫真"],w:"i",tm:"c"},
@@ -287,7 +286,8 @@ var BIZ=[
 {id:"b11",q:"如果現在有一個媽媽，跟你當初一樣還在猶豫要不要拍，你會想跟她說什麼？",f:"你會先跟她說哪一句？",u:"結尾",s:1,a:"",for:["孕婦寫真", "新生兒寫真", "收涎寫真", "週歲寫真", "兩三歲寫真", "生日寫真", "家庭寫真"],w:"c"},
 {id:"b12",q:"如果現在有一位朋友，跟你當初一樣還在猶豫要不要拍，你會想跟她說什麼？",f:"你會先跟她說哪一句？",u:"結尾",s:1,a:"",for:["花束寫真", "個人寫真"],w:"c"},
 {id:"b13",q:"如果要用一句話跟朋友形容今天到現在的心情，你會怎麼說？",f:"為什麼是這一句？",u:"結尾（可當標題）",s:0,a:"",tm:"c"},
-{id:"i12",q:"如果要跟追蹤你的朋友們推薦莉絲，你會怎麼說？",f:"你會先說哪一句？",u:"結尾（網紅）",s:1,a:"",w:"i",tm:"c"}];   /* 銷售題庫頁：客人選了哪些方向 */
+{id:"i12",q:"如果要跟追蹤你的朋友們推薦莉絲，你會怎麼說？",f:"你會先說哪一句？",u:"結尾（網紅）",s:1,a:"",w:"i",tm:"c"},
+{id:"i13",q:"還有什麼事你今天想說，但我沒有問到的？",f:"",u:"結尾（網紅，必問，放在最後）",s:1,a:"",w:"i",tm:"c"}];   /* 銷售題庫頁：客人選了哪些方向 */
 var PREG_BANK=[
 {t:"初次相遇的期待",d:"關於知道寶寶到來的那一刻，以及還沒見面就有的愛。",q:[
 "還記得第一次知道寶寶來到身邊的那一天嗎？那時候你在哪裡、做了什麼？",
@@ -555,7 +555,9 @@ function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var tt;function toast(m){var el=$("toast");el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){el.classList.remove("on")},2200)}
 function getKey(){try{return sessionStorage.getItem(SK)||""}catch(e){return ""}}
-$("shoot").innerHTML=SHOOT_LIST.map(function(s){return '<option>'+s+'</option>'}).join("");
+$("shoot").innerHTML=SHOOT_LIST.map(function(s){return '<option>'+s+'</option>'}).join("")+'<option value="__other">其他（手動輸入）</option>';
+function shootVal(){var v=$("shoot").value;return v==="__other"?($("shootOther").value.trim()||"其他"):v}
+function isOther(){return $("shoot").value==="__other"}
 
 /* 密碼：用同一個接收程式驗證 */
 function enter(key,silent){
@@ -573,12 +575,12 @@ var PICK={};
 var ANG={};
 function angName(seg){return /^面向：/.test(seg)?seg.replace(/^面向：/,""):""}
 function angList(){var o=[];BIZ.forEach(function(x){var n=x.seg&&angName(x.seg);if(n&&o.indexOf(n)<0)o.push(n)});return o}
-function bizList(){var sh=$("shoot").value,out=[],pend=null,hide=false;
+function bizList(){var sh=shootVal(),out=[],pend=null,hide=false;
   BIZ.forEach(function(x){
     if(x.seg){var n=angName(x.seg);hide=!!n&&!ANG[n];pend=x;return}
     if(hide)return;
     if(x.w==="c")return;   // 客人專用的題（決定要拍、猶豫等）不給網紅
-    if(x.for&&x.for.indexOf(sh)<0)return;
+    if(!isOther()&&x.for&&x.for.indexOf(sh)<0)return;
     if(pend){out.push(pend);pend=null}
     out.push(x)});
   return out}
@@ -607,10 +609,11 @@ function renderBiz(){
 function pickedIds(){var ids=[];bizList().forEach(function(x){if(x.q&&PICK[x.id])ids.push(x.id)});return ids}
 function count(){$("bcnt").textContent="已勾選 "+pickedIds().length+" 題";renderOrder()}
 $("biz").addEventListener("change",function(e){var c=e.target.closest("input[data-id]");if(!c)return;PICK[c.getAttribute("data-id")]=c.checked?1:0;count()});
-$("shoot").addEventListener("change",function(){renderBiz();renderBank()});
+$("shoot").addEventListener("change",function(){$("shootOtherBox").hidden=!isOther();renderBiz();renderBank()});
+$("shootOther").addEventListener("input",function(){});
 /* 客人題庫方向題：沿用客人的各寫真方向，選了才會加進鏡頭時段 */
 var BPICK={},BOPEN={};
-function bankThemes(){useSet($("shoot").value);return THEMES.filter(function(t){return t.q.some(function(q){return q})})}
+function bankThemes(){useSet(shootVal());return THEMES.filter(function(t){return t.q.some(function(q){return q})})}
 function renderBank(){
   var h="";
   bankThemes().forEach(function(t,ti){
@@ -618,7 +621,7 @@ function renderBank(){
     h+='<details class="th" data-t="'+ti+'"'+(BOPEN[t.t]?' open':'')+'><summary>'+esc(t.t)+'　<span>'+esc(t.d||"")+'（共 '+t.q.length+' 題'+(n?'，已選 '+n+' 題':'')+'）</span></summary><div class="in">';
     t.q.forEach(function(q,qi){h+='<label class="ck"><input type="checkbox" data-bq="'+ti+'|'+qi+'"'+(BPICK[q]?' checked':'')+'><span><span class="t">'+esc(q)+'</span>'+(FOLLOW[q]?'<span class="w">→ 追問：'+esc(FOLLOW[q])+'</span>':'')+'</span></label>'});
     h+='</div></details>'});
-  $("bank").innerHTML=h||'<p class="tiny">這個寫真類型沒有可用的方向。</p>';
+  $("bank").innerHTML=h||'<p class="tiny">這個寫真類型沒有對應的客人方向題（手動輸入的類型不會有），請用上面的客製題與品牌題。</p>';
   $("kcnt").textContent="已選 "+bankPicked().length+" 題";renderOrder()}
 function bankPicked(){var out=[];bankThemes().forEach(function(t){t.q.forEach(function(q){if(BPICK[q]&&!out.some(function(o){return o.q===q}))out.push({q:q,f:FOLLOW[q]||"",u:t.t})})});return out}
 $("bank").addEventListener("change",function(e){var c=e.target.closest("input[data-bq]");if(!c)return;var p=c.getAttribute("data-bq").split("|"),t=bankThemes()[+p[0]];BPICK[t.q[+p[1]]]=c.checked?1:0;
@@ -627,18 +630,12 @@ $("bank").addEventListener("toggle",function(e){var d=e.target;if(d.tagName==="D
 
 /* 客製題解析：一行一題，「｜」後面是追問 */
 function parseQs(){
-  var out=[],cur="c";
+  var out=[];   /* 客製題一律是鏡頭時段，一行一題，不需要格式 */
   $("qs").value.split(/\r?\n/).forEach(function(line){
     line=line.replace(/^\s*(?:[-*•・#]+|\d+[.、)）])\s*/,"").trim();
-    if(!line)return;
-    if(!/[？?]/.test(line)){   /* 沒有問號的短行：如果是「妝髮」「鏡頭」之類的標題，就切換時段 */
-      if(line.length<=30){if(/妝髮|化妝|輕鬆/.test(line))cur="m";else if(/鏡頭|拍攝中|拍攝後|面對/.test(line))cur="c"}
-      return}
-    var p=line.split(/[｜|]/),q=p[0].trim(),f=(p[1]||"").replace(/^追問[:：]\s*/,"").trim(),t=cur;
-    if(p[2]){t=/妝髮|化妝|輕鬆/.test(p[2])?"m":"c"}
-    if(q)out.push({q:q,f:f,t:t})});
+    if(line)out.push({q:line,f:"",t:"c"})});
   return out}
-function qCount(){var a=parseQs(),m=a.filter(function(x){return x.t==="m"}).length;$("qcnt").textContent="目前 "+a.length+" 題（妝髮 "+m+"、鏡頭 "+(a.length-m)+"）";renderOrder()}
+function qCount(){var a=parseQs(),m=a.filter(function(x){return x.t==="m"}).length;$("qcnt").textContent="目前 "+a.length+" 題";renderOrder()}
 function parseExtra(id,t){var out=[];
   $(id).value.split(/\r?\n/).forEach(function(line){
     line=line.replace(/^\s*(?:[-*•・#]+|\d+[.、)）])\s*/,"").trim();if(!line)return;
@@ -695,7 +692,7 @@ function buildCard(){
   var name=$("name").value.trim()||"（網紅名稱）",d=$("date").value,dt=d?d.replace(/-/g,"/"):"";
   y=120;ops.push({t:"text",s:"Dear Liz",x:W/2,y:y,font:'italic 400 36px "Cormorant Garamond",Georgia,serif',c:acc,a:"center"});
   y+=84;ops.push({t:"text",s:"訪談題目確認",x:W/2,y:y,font:'700 56px '+sf,c:ink,a:"center"});
-  y+=64;ops.push({t:"text",s:[name,dt,$("shoot").value].filter(Boolean).join("　｜　"),x:W/2,y:y,font:'400 30px '+sf,c:mut,a:"center"});
+  y+=64;ops.push({t:"text",s:[name,dt,shootVal()].filter(Boolean).join("　｜　"),x:W/2,y:y,font:'400 30px '+sf,c:mut,a:"center"});
   y+=40;ops.push({t:"line",y:y});
   var any=false;
   [["c","拍攝中或拍攝後的訪談題目"]].forEach(function(sl){
@@ -742,44 +739,6 @@ $("imgCopy").addEventListener("click",function(){
 $("xm").addEventListener("input",renderOrder);$("xc").addEventListener("input",renderOrder);
 $("qs").addEventListener("input",qCount);
 
-/* 一鍵複製給 Claude 的產題指令 */
-function buildPrompt(){
-  var name=$("name").value.trim()||"（未填）",sh=$("shoot").value;
-  var kid=false,list=[];   /* 問大孩子那一組是問孩子的，不放進「避免重複」清單 */
-  bizList().forEach(function(x){if(x.seg){kid=/^問大孩子/.test(x.seg);return}if(!kid&&x.q)list.push(x.q)});
-  var biz=list.map(function(q,i){return (i+1)+". "+q}).join("\n");
-  return ["你是 Dear Liz（台中親子寫真工作室）的行銷企劃，要替一位合作網紅設計「拍攝當天」的影片訪談題目。",
-  "","【網紅】"+name+($("platform").value.trim()?"（"+$("platform").value.trim()+"）":""),
-  "【拍攝類型】"+sh,
-  "【背景資料】\n"+($("bg").value.trim()||"（未填）"),
-  "【這次合作想帶出的面向】"+(angList().filter(function(n){return ANG[n]}).join("、")||"（未選）"),
-  "【品牌這次想傳達的重點】\n"+($("brief").value.trim()||"（未填）"),
-  "【要避開的話題】\n"+($("avoid").value.trim()||"（無）"),
-  "",
-  "網紅的訪談會在「拍攝中或拍攝後」對著鏡頭進行，也有一部分在「妝髮時段」進行（妝髮時不用面對鏡頭）。",
-  "請先讀懂上面的背景（如果有連結而且你能開啟，先看她近期的內容與說話語氣），整理出 3 到 5 點「她的特色與適合切入的故事」，再設計兩個時段的客製訪談題。",
-  "",
-  "【妝髮時段】4 到 5 題：輕鬆的開場，不用面對鏡頭，但要聊跟這次拍攝有關的內容，例如對今天的期待、目前的心情與感受、對造型與拍攝的想像、和孩子或家人一起來的心情；不要太深入或太感性，目的是讓她放鬆、自然開口。",
-  "【鏡頭時段（拍攝中或拍攝後）】6 到 8 題：面對鏡頭，可以更深入，帶出她的故事與感受，也可以問拍攝的體驗。",
-  "",
-  "規則：",
-  "1. 妝髮時段還沒開始拍，不要問「拍攝過程的感受」「對照片的想法」（還沒發生），改問期待與目前的感受，也不要叫她看鏡頭；鏡頭時段才可以問拍攝體驗。",
-  "2. 不要寫「早上」「今天出門前」這類假設時間的說法。",
-  "3. 每題只問一件事，口語、好回答，能引出具體故事；避免是非題。",
-  "4. 題目要貼近她的背景與語氣，不要通用題；不要和下面「品牌固定會問的行銷題」重複。",
-  "5. 每題附一句追問，在對方答不出來時接著問。",
-  "6. 使用繁體中文，不要用表情符號。",
-  "7. 用溫和、不讓人尷尬的問法：不要問「為什麼不好意思／為什麼緊張」，也不要追究「是誰提議、誰決定要拍」，多問期待與感受。",
-  "",
-  "輸出格式：先寫「背景重點」，空一行，再列「訪談題」。訪談題每行一題，格式是「題目｜追問｜時段」，時段只能寫「妝髮」或「鏡頭」；先列所有妝髮題，再列所有鏡頭題；不要編號，不要多餘說明。",
-  "",
-  "品牌固定會另外問的行銷題（請避免重複）：",biz].join("\n")}
-$("copyPrompt").addEventListener("click",function(){
-  if(!$("bg").value.trim()){toast("請先填背景資料");$("bg").focus();return}
-  var t=buildPrompt();
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("已複製，貼到 Claude 就可以")},function(){
-    var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("已複製，貼到 Claude 就可以")}catch(e){toast("複製失敗，請手動複製")}ta.remove()})});
-
 /* 送出 */
 $("send").addEventListener("click",function(){
   var name=$("name").value.trim(),date=$("date").value,qs=parseQs().concat(parseExtra("xm","m"),parseExtra("xc","c"));
@@ -787,8 +746,8 @@ $("send").addEventListener("click",function(){
   if(!date){toast("請選擇拍攝日期");$("date").focus();return}
   var ids=pickedIds();
   if(!qs.length&&!ids.length&&!bankPicked().length){toast("至少要有一題");return}
-  var p={kind:"influencer",key:getKey(),name:name,date:date,shoot:$("shoot").value,platform:$("platform").value.trim(),
-    bg:$("bg").value.trim(),brief:$("brief").value.trim(),avoid:$("avoid").value.trim(),qs:qs,biz:ids,bank:bankPicked(),angles:angList().filter(function(n){return ANG[n]})};
+  var p={kind:"influencer",key:getKey(),name:name,date:date,shoot:shootVal(),platform:$("platform").value.trim(),
+    bg:"",brief:"",avoid:"",qs:qs,biz:ids,bank:bankPicked(),angles:angList().filter(function(n){return ANG[n]})};
   $("send").disabled=true;
   fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).then(function(){
     toast("已送出，銷售頁重新整理就看得到（客製 "+qs.length+" 題、行銷 "+ids.length+" 題）");$("send").disabled=false;
