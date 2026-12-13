@@ -56,6 +56,10 @@ details.th .in{padding:0 12px 8px}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);padding:10px 18px;border-radius:999px;background:#5b4743;color:#fff;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:9}
 #toast.on{opacity:1;transform:translateX(-50%)}
 [hidden]{display:none!important}
+.hrow{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.hrow .hi{flex:1;min-width:0}.hrow .hn{display:block;font-size:16px;font-weight:700;line-height:1.6}
+.hrow .hm{display:block;font-size:12.5px;color:var(--muted);line-height:1.7}
+.hrow .btn{margin:0;flex:none;padding:7px 16px;font-size:14px}
 #imgBox{position:fixed;inset:0;z-index:20;background:rgba(91,71,67,.55);display:flex;flex-direction:column;align-items:center;padding:16px;overflow:auto}
 #imgBox .pic{max-width:min(520px,100%);background:#fff;border-radius:14px;padding:8px;margin-top:6px}
 #imgBox img{display:block;width:100%;height:auto;border-radius:8px}
@@ -75,7 +79,19 @@ details.th .in{padding:0 12px 8px}
     <button type="button" class="btn full" id="go">進入</button>
   </div>
 
+  <!-- 入口：已送出的網紅 + 新增 -->
+  <div id="home" hidden>
+    <p class="sub">這裡是送出過的網紅紀錄。點「編輯」可以載入題目修改，再送出會更新同一筆。</p>
+    <div class="card">
+      <h2>已送出的網紅</h2>
+      <div id="hlist"></div>
+      <button type="button" class="btn full" id="newInf">＋ 新增網紅訪談</button>
+    </div>
+  </div>
+
   <div id="main" hidden>
+    <button type="button" class="btn ghost" id="backHome" style="margin:14px 0 0;padding:7px 16px;font-size:14px">← 回到網紅清單</button>
+    <p class="tiny" id="editNote" style="margin:10px 2px 0;line-height:1.9"></p>
     <p class="sub">行銷決定題目，送出後，銷售頁會出現「網紅」，當天照著問。</p>
 
     <div class="card">
@@ -569,12 +585,42 @@ $("shoot").innerHTML=SHOOT_LIST.map(function(s){return '<option>'+s+'</option>'}
 function shootVal(){var v=$("shoot").value;return v==="__other"?($("shootOther").value.trim()||"其他"):v}
 function isOther(){return $("shoot").value==="__other"}
 
+/* 入口：已送出的網紅清單，可編輯或新增 */
+var ROWS=[];
+function infRows(d){return ((d&&d.rows)||[]).filter(function(x){return x.type==="網紅"})}
+function showHome(){
+  $("main").hidden=true;$("home").hidden=false;
+  $("hlist").innerHTML=ROWS.length?ROWS.map(function(x,i){
+    var inf=x.inf||{},n=(inf.qs||[]).length+(inf.biz||[]).length+(inf.bank||[]).length;
+    return '<div class="hrow"><span class="hi"><span class="hn">'+esc(x.name)+'</span><span class="hm">'+esc([x.date,x.shoot].filter(Boolean).join("　｜　"))+'　共 '+n+' 題'+(x.done?'　已拍攝完畢':'')+'</span></span><button type="button" class="btn ghost" data-e="'+i+'">編輯</button></div>'}).join(""):'<p class="tiny">還沒有送出過的網紅。</p>';
+  window.scrollTo(0,0)}
+function resetForm(){
+  $("name").value="";$("date").value="";$("shoot").selectedIndex=0;$("shootOther").value="";$("shootOtherBox").hidden=true;
+  $("qs").value="";$("xm").value="";$("xc").value="";PICK={};ANG={};BPICK={};BOPEN={};$("editNote").textContent=""}
+function openForm(){$("home").hidden=true;$("main").hidden=false;renderAngs();renderBiz();renderBank();qCount();window.scrollTo(0,0)}
+function loadRow(x){
+  resetForm();var inf=x.inf||{};
+  $("name").value=x.name||"";$("date").value=x.date||"";
+  if(SHOOT_LIST.indexOf(x.shoot)>=0)$("shoot").value=x.shoot;else{$("shoot").value="__other";$("shootOther").value=x.shoot||"";$("shootOtherBox").hidden=false}
+  (inf.biz||[]).forEach(function(id){PICK[id]=1});
+  (inf.angles||[]).forEach(function(n){ANG[n]=1});
+  (inf.bank||[]).forEach(function(b){if(b&&b.q)BPICK[b.q]=1});
+  var main=[],xm=[],xc=[];
+  (inf.qs||[]).forEach(function(q){var line=q.q+(q.f?"｜"+q.f:"");
+    if(q.x)(q.t==="m"?xm:xc).push(line);else if(q.t==="m")xm.push(line);else main.push(q.q)});
+  $("qs").value=main.join("\n");$("xm").value=xm.join("\n");$("xc").value=xc.join("\n");
+  $("editNote").textContent="編輯中：「"+(x.name||"")+"」"+(x.date||"")+"。名稱和日期不變，送出會更新同一筆；改了名稱或日期會變成新的一筆。";
+  openForm()}
+$("hlist").addEventListener("click",function(e){var b=e.target.closest("[data-e]");if(!b)return;loadRow(ROWS[+b.getAttribute("data-e")])});
+$("newInf").addEventListener("click",function(){resetForm();openForm()});
+$("backHome").addEventListener("click",showHome);
+
 /* 密碼：用同一個接收程式驗證 */
 function enter(key,silent){
   fetch(ENDPOINT+"?action=list&key="+encodeURIComponent(key)).then(function(r){return r.json()}).then(function(d){
     if(!d||!d.ok){try{sessionStorage.removeItem(SK)}catch(e){}if(!silent)toast("密碼不正確，或接收程式還沒更新");return}
     try{sessionStorage.setItem(SK,key)}catch(e){}
-    $("gate").hidden=true;$("main").hidden=false;renderAngs();renderBiz();renderBank();
+    ROWS=infRows(d);$("gate").hidden=true;showHome();
   }).catch(function(){toast("連不上，請檢查網路後再試一次")})}
 $("go").addEventListener("click",function(){var k=$("key").value.trim();if(!k){toast("請輸入密碼");return}enter(k)});
 $("key").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
@@ -787,7 +833,7 @@ function verify(p,n,tries){
   setTimeout(function(){
     fetch(ENDPOINT+"?action=list&key="+encodeURIComponent(getKey())).then(function(r){return r.json()}).then(function(d){
       var hit=d&&d.ok&&(d.rows||[]).some(function(r){return r.type==="網紅"&&r.name===p.name&&r.date===p.date&&r.inf&&(r.inf.qs||[]).length===n&&(r.inf.biz||[]).length===p.biz.length});
-      if(hit){setMsg("已確認：銷售頁收到了（客製 "+n+" 題、行銷 "+p.biz.length+" 題、客人方向 "+p.bank.length+" 題）。銷售頁重新整理就看得到。",1);toast("已送出並確認");$("send").disabled=false;return}
+      if(d&&d.ok)ROWS=infRows(d);if(hit){setMsg("已確認：銷售頁收到了（客製 "+n+" 題、行銷 "+p.biz.length+" 題、客人方向 "+p.bank.length+" 題）。銷售頁重新整理就看得到。",1);toast("已送出並確認");$("send").disabled=false;return}
       if(tries<2){verify(p,n,tries+1);return}
       setMsg("送出了，但銷售頁沒有收到。通常是 Google 接收程式還沒更新：請把最新的「接收程式.gs」整份貼進試算表的 Apps Script，執行一次 setup，再「管理部署作業」改成新版本重新部署；密碼要和 SALES_KEY 一樣。",2);$("send").disabled=false
     }).catch(function(){setMsg("送出後無法確認（連不上）。請看銷售頁有沒有出現；沒有的話就是接收程式還沒更新，或再送一次。",2);$("send").disabled=false})
