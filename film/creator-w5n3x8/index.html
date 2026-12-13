@@ -131,8 +131,12 @@ details.th .in{padding:0 12px 8px}
 
     <div class="card">
       <h2><i>07</i>複製題目文字</h2>
-      <p class="h">把排好的題目複製成純文字，可以直接貼到聊天室或文件。只含拍攝中或拍攝後的題目（和給網紅確認的圖片一樣，不含妝髮時段），照問問題的順序編號，每題附上追問。</p>
-      <button type="button" class="btn ghost" id="copyTxt">複製題目文字</button>
+      <p class="h">把排好的題目複製成純文字，可以直接貼到聊天室或文件。照問問題的順序編號，每題附上追問。可以只複製妝髮時段、只複製鏡頭時段，或全部一起複製。</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn ghost" id="copyTxtM">複製妝髮時段</button>
+        <button type="button" class="btn ghost" id="copyTxtC">複製鏡頭時段</button>
+        <button type="button" class="btn" id="copyTxtA">複製全部</button>
+      </div>
     </div>
 
     <button type="button" class="btn full" id="send">送出到銷售頁</button>
@@ -745,19 +749,25 @@ $("imgCopy").addEventListener("click",function(){
 $("xm").addEventListener("input",renderOrder);$("xc").addEventListener("input",renderOrder);
 $("qs").addEventListener("input",qCount);
 
-/* 複製成純文字：只含鏡頭時段，照問問題的順序編號，附追問 */
-function plainText(){
-  var items=[];slotItems("c").forEach(function(p){p.items.forEach(function(it){items.push(it)})});
-  if(!items.length)return "";
-  var name=$("name").value.trim()||"（網紅名稱）",d=$("date").value;
-  var L=["【"+[name,d,shootVal()].filter(Boolean).join("｜")+"】","","▍鏡頭時段（拍攝中或拍攝後）"];
-  items.forEach(function(it,i){L.push((i+1)+". "+it.q);if(it.f)L.push("   追問："+it.f)});
-  return L.join("\n")}
-$("copyTxt").addEventListener("click",function(){
-  var t=plainText();if(!t){toast("請先選好或寫好鏡頭時段的題目");return}
+/* 複製成純文字：可複製妝髮時段、鏡頭時段或全部，各時段照問問題的順序編號，附追問 */
+var SLOT_TITLE={m:"妝髮時段（不用面對鏡頭）",c:"鏡頭時段（拍攝中或拍攝後）"};
+function plainText(which){
+  var name=$("name").value.trim()||"（網紅名稱）",d=$("date").value,L=[],any=false;
+  L.push("【"+[name,d,shootVal()].filter(Boolean).join("｜")+"】");
+  (which==="all"?["m","c"]:[which]).forEach(function(t){
+    var items=[];slotItems(t).forEach(function(p){p.items.forEach(function(it){items.push(it)})});
+    if(!items.length)return;any=true;
+    L.push("","▍"+SLOT_TITLE[t]);
+    items.forEach(function(it,i){L.push((i+1)+". "+it.q);if(it.f)L.push("   追問："+it.f)})});
+  return any?L.join("\n"):""}
+function copyText(which){
+  var t=plainText(which);if(!t){toast(which==="all"?"請先選好或寫好題目":"這個時段還沒有題目");return}
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("已複製題目文字")},function(){
     var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
-    try{document.execCommand("copy");toast("已複製題目文字")}catch(e){toast("複製失敗，請手動選取")}document.body.removeChild(ta)})});
+    try{document.execCommand("copy");toast("已複製題目文字")}catch(e){toast("複製失敗，請手動選取")}document.body.removeChild(ta)})}
+$("copyTxtM").addEventListener("click",function(){copyText("m")});
+$("copyTxtC").addEventListener("click",function(){copyText("c")});
+$("copyTxtA").addEventListener("click",function(){copyText("all")});
 /* 送出 */
 $("send").addEventListener("click",function(){
   var name=$("name").value.trim(),date=$("date").value,qs=parseQs().concat(parseExtra("xm","m"),parseExtra("xc","c"));
