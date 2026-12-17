@@ -56,6 +56,11 @@ details.th .in{padding:0 12px 8px}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);padding:10px 18px;border-radius:999px;background:#5b4743;color:#fff;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:9}
 #toast.on{opacity:1;transform:translateX(-50%)}
 [hidden]{display:none!important}
+.it .ed{flex:none;align-self:flex-start;margin-top:2px;padding:3px 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--accent);font-size:12.5px;cursor:pointer}
+.it .mod{margin-left:6px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#e9d4b3;color:#7a5a2c}
+.it .edbox{flex:1;min-width:0}.it .edbox textarea{min-height:64px;margin:4px 0 0;padding:8px 10px;font-size:15px}
+.it .edbox .lb{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+.it .edbox .btn{margin:8px 6px 0 0;padding:6px 16px;font-size:13.5px}
 .hrow{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
 .hrow .hi{flex:1;min-width:0}.hrow .hn{display:block;font-size:16px;font-weight:700;line-height:1.6}
 .hrow .hm{display:block;font-size:12.5px;color:var(--muted);line-height:1.7}
@@ -604,7 +609,7 @@ function showHome(){
   window.scrollTo(0,0)}
 function resetForm(){
   $("name").value="";$("date").value="";$("shoot").selectedIndex=0;$("shootOther").value="";$("shootOtherBox").hidden=true;
-  $("qs").value="";$("xm").value="";$("xc").value="";PICK={};ANG={};BPICK={};BOPEN={};$("editNote").textContent=""}
+  $("qs").value="";$("xm").value="";$("xc").value="";PICK={};ANG={};BPICK={};BOPEN={};EDIT={};ED=null;$("editNote").textContent=""}
 function openForm(){$("home").hidden=true;$("main").hidden=false;renderAngs();renderBiz();renderBank();qCount();window.scrollTo(0,0)}
 function loadRow(x){
   resetForm();var inf=x.inf||{};
@@ -612,7 +617,8 @@ function loadRow(x){
   if(SHOOT_LIST.indexOf(x.shoot)>=0)$("shoot").value=x.shoot;else{$("shoot").value="__other";$("shootOther").value=x.shoot||"";$("shootOtherBox").hidden=false}
   (inf.biz||[]).forEach(function(id){PICK[id]=1});
   (inf.angles||[]).forEach(function(n){ANG[n]=1});
-  (inf.bank||[]).forEach(function(b){if(b&&b.q)BPICK[b.q]=1});
+  (inf.bank||[]).forEach(function(b){if(!b||!b.q)return;var oq=b.oq||b.q;BPICK[oq]=1;if(b.oq)EDIT["k:"+oq]={q:b.q,f:b.f||""}});
+  var eds=readEdits(inf);Object.keys(eds).forEach(function(id){EDIT["b:"+id]=eds[id]});
   var main=[],xm=[],xc=[];
   (inf.qs||[]).forEach(function(q){var line=q.q+(q.f?"｜"+q.f:"");
     if(q.x)(q.t==="m"?xm:xc).push(line);else if(q.t==="m")xm.push(line);else main.push(q.q)});
@@ -723,13 +729,16 @@ function orderSlot(tmv,biz,qc,qx){
   defs.forEach(function(d){var it=d[1]==="qs"?qc:(d[1]==="x"?qx:biz.filter(function(b){return b.ph===d[1]}));
     if(it.length)out.push({title:d[0],items:it})});
   return out}
+/* 選好的品牌題、題庫題可以針對這位網紅小修改（只影響這一筆，不會改到題庫） */
+var EDIT={},ED=null;
+function withEdit(it){it.oq=it.q;it.of=it.f;var e=EDIT[it.key];if(e){it.q=e.q;it.f=e.f;it.mod=1}return it}
 function slotItems(tmv){
   var biz=[],cur="",qc=[],qx=[];
   bizList().forEach(function(x){
     if(x.seg){cur=x.seg;return}
     if(!PICK[x.id]||(x.tm==="m"?"m":"c")!==tmv)return;
-    biz.push({q:x.q,f:x.f,ph:phOf(cur,x.tm),src:"品牌"})});
-  if(tmv==="c")bankPicked().forEach(function(x){biz.push({q:x.q,f:x.f,ph:"bank",src:"題庫"})});
+    biz.push(withEdit({key:"b:"+x.id,q:x.q,f:x.f,ph:phOf(cur,x.tm),src:"品牌"}))});
+  if(tmv==="c")bankPicked().forEach(function(x){biz.push(withEdit({key:"k:"+x.q,q:x.q,f:x.f,ph:"bank",src:"題庫"}))});
   parseQs().forEach(function(x){if(x.t===tmv)qc.push({q:x.q,f:x.f,src:"客製"})});
   parseExtra(tmv==="m"?"xm":"xc",tmv).forEach(function(x){qx.push({q:x.q,f:x.f,src:"補充"})});
   return orderSlot(tmv,biz,qc,qx)}
@@ -739,8 +748,23 @@ function renderOrder(){
     slotItems(t).forEach(function(ph,pi){
       h+='<div class="ph">'+"①②③④⑤⑥⑦".charAt(pi)+" "+esc(ph.title)+'</div>';
       ph.items.forEach(function(it){n++;
-        h+='<div class="it"><span class="n">'+n+'</span><span><span class="t">'+esc(it.q)+'</span><span class="w"><span class="tg '+(it.src==="品牌"?'':(it.src==="補充"?'x':'i'))+'">'+it.src+'</span>'+(it.f?'→ 追問：'+esc(it.f):'')+'</span></span></div>'})});
+        if(it.key&&ED===it.key){
+          h+='<div class="it"><span class="n">'+n+'</span><span class="edbox"><span class="lb">題目</span><textarea data-eq>'+esc(it.q)+'</textarea><span class="lb">追問（可留空）</span><textarea data-ef>'+esc(it.f||"")+'</textarea><button type="button" class="btn" data-ok="'+esc(it.key)+'">確定</button><button type="button" class="btn ghost" data-rst="'+esc(it.key)+'">還原原題</button><button type="button" class="btn ghost" data-cancel="1">取消</button></span></div>';return}
+        h+='<div class="it"><span class="n">'+n+'</span><span style="flex:1;min-width:0"><span class="t">'+esc(it.q)+'</span><span class="w"><span class="tg '+(it.src==="品牌"?'':(it.src==="補充"?'x':'i'))+'">'+it.src+'</span>'+(it.mod?'<span class="mod">已修改</span> ':'')+(it.f?'→ 追問：'+esc(it.f):'')+'</span></span>'+(it.key?'<button type="button" class="ed" data-ed="'+esc(it.key)+'">修改</button>':'')+'</div>'})});
     $(t==="m"?"ordm":"ordc").innerHTML=h||'<p class="tiny">還沒有題目。</p>'})}
+function onEdClick(e){
+  var el=e.target.closest("[data-ed],[data-ok],[data-rst],[data-cancel]");if(!el)return;
+  if(el.hasAttribute("data-ed")){ED=el.getAttribute("data-ed");renderOrder();return}
+  if(el.hasAttribute("data-cancel")){ED=null;renderOrder();return}
+  var key=el.getAttribute("data-ok")||el.getAttribute("data-rst");
+  if(el.hasAttribute("data-rst")){delete EDIT[key];ED=null;renderOrder();return}
+  var box=el.closest(".edbox"),q=box.querySelector("[data-eq]").value.trim(),f=box.querySelector("[data-ef]").value.trim();
+  if(!q){toast("題目不能是空的");return}
+  var o=origOf(key);
+  if(o&&o.q===q&&(o.f||"")===f)delete EDIT[key];else EDIT[key]={q:q,f:f};
+  ED=null;renderOrder()}
+function origOf(key){var o=null;["m","c"].forEach(function(t){slotItems(t).forEach(function(p){p.items.forEach(function(it){if(it.key===key)o={q:it.oq,f:it.of}})})});return o}
+$("ordm").addEventListener("click",onEdClick);$("ordc").addEventListener("click",onEdClick);
 /* 把排好的題目畫成一張圖片，給網紅確認 */
 var IMG_BLOB=null;
 function wrapText(ctx,text,maxW){
@@ -822,6 +846,11 @@ function copyText(which){
 $("copyTxtM").addEventListener("click",function(){copyText("m")});
 $("copyTxtC").addEventListener("click",function(){copyText("c")});
 $("copyTxtA").addEventListener("click",function(){copyText("all")});
+/* 修改過的題目：品牌題存成 {題號:{q,f}}，題庫題直接帶修改後的字和原題（oq）。
+   接收程式沒有專門的欄位，所以放在「brief」這個欄位（JSON 字串），銷售頁讀取時會還原。 */
+function editsPayload(ids){var o={},any=false;ids.forEach(function(id){var e=EDIT["b:"+id];if(e){o[id]=e;any=true}});return any?JSON.stringify({__edits:o}):""}
+function bankPayload(){return bankPicked().map(function(b){var e=EDIT["k:"+b.q];return e?{q:e.q,f:e.f,u:b.u,oq:b.q}:b})}
+function readEdits(inf){try{var o=JSON.parse(inf.brief||"");if(o&&o.__edits)return o.__edits}catch(e){}return {}}
 /* 送出 */
 $("send").addEventListener("click",function(){
   var name=$("name").value.trim(),date=$("date").value,qs=parseQs().concat(parseExtra("xm","m"),parseExtra("xc","c"));
@@ -830,7 +859,7 @@ $("send").addEventListener("click",function(){
   var ids=pickedIds();
   if(!qs.length&&!ids.length&&!bankPicked().length){toast("至少要有一題");return}
   var p={kind:"influencer",key:getKey(),name:name,date:date,shoot:shootVal(),platform:"",
-    bg:"",brief:"",avoid:"",qs:qs,biz:ids,bank:bankPicked(),angles:angList().filter(function(n){return ANG[n]})};
+    bg:"",brief:editsPayload(ids),avoid:"",qs:qs,biz:ids,bank:bankPayload(),angles:angList().filter(function(n){return ANG[n]})};
   $("send").disabled=true;setMsg("送出中，正在確認銷售頁收到了沒有…",0);
   fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).then(function(){
     verify(p,qs.length,0)

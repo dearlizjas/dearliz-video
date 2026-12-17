@@ -1172,12 +1172,15 @@ var PH_M=[["暖場：期待與感受","m1"],["客製題（依她的背景）","q
       if(it.length)out.push({title:d[0],items:it})});
     return out}
   
+  /* 修改過的品牌題：行銷頁把 {__edits:{題號:{q,f}}} 存在 brief 欄位（接收程式沒有專用欄位） */
+  function infEdits(inf){try{var o=JSON.parse((inf&&inf.brief)||"");if(o&&o.__edits)return o.__edits}catch(e){}return {}}
   function infItems(r,tmv){
-    var inf=r.inf||{},ids=inf.biz||[],biz=[],qc=[],qx=[],cur="";
+    var inf=r.inf||{},ids=inf.biz||[],biz=[],qc=[],qx=[],cur="",eds=infEdits(inf);
     bizFor(r).forEach(function(x){
       if(x.seg){cur=x.seg;return}
       if(ids.indexOf(x.id)<0||(x.tm==="m"?"m":"c")!==tmv)return;
-      biz.push({k:"分享專屬題#"+x.id,q:x.q,f:x.f,u:x.u,s:x.s,a:x.a,ph:phOf(cur,x.tm),src:"品牌"})});
+      var e=eds[x.id];   // 行銷針對這位網紅修改過的題目和追問
+      biz.push({k:"分享專屬題#"+x.id,q:e?e.q:x.q,f:e?e.f:x.f,u:x.u,s:x.s,a:x.a,ph:phOf(cur,x.tm),src:"品牌"})});
     if(tmv==="c")(inf.bank||[]).forEach(function(x,i){biz.push({k:"題庫#"+i,q:x.q,f:x.f,u:x.u,ph:"bank",src:"題庫"})});
     (inf.qs||[]).forEach(function(x,i){
       if((x.t==="m"?"m":"c")!==tmv)return;
@@ -1199,7 +1202,7 @@ var PH_M=[["暖場：期待與感受","m1"],["客製題（依她的背景）","q
     if((inf.angles||[]).length)g.push('<div class="note2"><b>合作面向：</b>'+esc(inf.angles.join("、"))+'</div>');
     if(inf.platform)g.push('<div class="note2"><b>平台／連結：</b>'+esc(inf.platform)+'</div>');
     if(inf.bg)g.push('<div class="note2"><b>背景資料：</b>'+nl(inf.bg)+'</div>');
-    if(inf.brief)g.push('<div class="note2"><b>品牌這次想傳達：</b>'+nl(inf.brief)+'</div>');
+    if(inf.brief&&!Object.keys(infEdits(inf)).length)g.push('<div class="note2"><b>品牌這次想傳達：</b>'+nl(inf.brief)+'</div>');
     if(inf.avoid)g.push('<div class="note2"><b>要避開的話題：</b>'+nl(inf.avoid)+'</div>');
     hg=regWrap(r,"bg","cus","背景與合作重點","行銷填的資料，預設收起",g.join("")||'<div class="note2" style="color:var(--muted)">沒有填寫背景資料。</div>');
     hCus=regWrap(r,"cus","cus","特殊情況","銷售可以自己新增題目",
