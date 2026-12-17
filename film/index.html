@@ -62,6 +62,7 @@ h2{margin:6px 0 0;font-size:clamp(20px,5.8vw,23px);line-height:1.6}
 .card .ic{color:var(--accent)}
 .card .t{font-size:17px;font-weight:500;letter-spacing:.14em;line-height:1.5}
 .card .e{font-family:var(--en);font-style:italic;font-size:14px;color:var(--muted);letter-spacing:.06em;line-height:1.2}
+.card .dur{font-size:13px;color:var(--accent);letter-spacing:.08em;line-height:1.6}
 .card .d{font-size:13.5px;color:var(--muted);line-height:1.9}
 .card.pick{border-color:var(--ink);background:#fff}
 .card.pick::after{content:"";position:absolute;top:14px;right:14px;width:18px;height:18px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.2l2.6 2.6L13 6.4' fill='none' stroke='%23f4f1ec' stroke-width='1.4'/%3E%3C/svg%3E") center/18px no-repeat}
@@ -432,13 +433,14 @@ footer{font-style:italic;color:var(--accent)}
   <section class="screen" id="s-type">
     <p class="step">step <b>02</b></p>
     <h2>想要哪一種影片？</h2>
-    <p class="sub">三種選擇，選一個最想留下的樣子。<br>影片時長約 1.5 分鐘－2.5 分鐘。</p>
+    <p class="sub">三種選擇，選一個最想留下的樣子。</p>
     <div class="cards" id="typeCards">
       <button class="card" data-type="時光珍藏">
         <svg class="ic" viewBox="0 0 32 32"><rect x="11" y="4" width="10" height="16" rx="5"/><path d="M7 15a9 9 0 0 0 18 0M16 24v4M11 28h10"/></svg>
         <span class="vbtn" role="button" tabindex="0" data-sample="interview" aria-label="看時光珍藏範例影片"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span>
         <span class="t">時光珍藏</span><span class="e">Interview</span>
         <span class="price">$6,000</span>
+        <span class="dur">影片時長約 2 分鐘</span>
         <span class="d">用輕鬆聊天的口白，搭配拍攝當天的側拍畫面，剪成一支有溫度的影片。動態錄影師會在媽咪妝髮的過程，同時紀錄爸爸媽媽想留下的話。會提供專屬題庫，讓你們挑選想紀念的聲音。</span>
       </button>
       <button class="card" data-type="時光紀錄">
@@ -446,6 +448,7 @@ footer{font-style:italic;color:var(--accent)}
         <span class="vbtn" role="button" tabindex="0" data-sample="record" aria-label="看時光紀錄範例影片"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span>
         <span class="t">時光紀錄</span><span class="e">Behind the Scenes</span>
         <span class="price">$6,000</span>
+        <span class="dur">影片時長約 2 分鐘</span>
         <span class="d">單純收錄拍攝當天的側拍畫面，搭配配樂，自然記錄花絮與一家人的互動。</span>
       </button>
       <button class="card" data-type="時光珍藏＋時光紀錄">
@@ -453,6 +456,7 @@ footer{font-style:italic;color:var(--accent)}
         <svg class="ic" viewBox="0 0 32 32"><rect x="4" y="7" width="17" height="13" rx="2"/><path d="M10 24h14a2 2 0 0 0 2-2V12"/><path d="M10 11.5l6 2.5-6 2.5z"/></svg>
         <span class="t">時光珍藏＋時光紀錄</span><span class="e">Interview + Behind the Scenes</span>
         <span class="price">$8,000</span>
+        <span class="dur">共兩支影片，總時長約 2.5 分鐘</span>
         <span class="d">一支，收藏當天最真實的聲音與畫面，留下你們親口說出的感動。<br>一支，搭配音樂與純粹的側拍片段，重溫當天每個溫暖瞬間。<br>兩種不同的視角，收藏同一天的美好回憶。</span>
       </button>
     </div>
